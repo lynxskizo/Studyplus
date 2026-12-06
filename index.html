@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Studyplus — তোমার পড়াশোনার স্মার্ট সঙ্গী">
+  <title>Studyplus — Learn smarter</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./"><span class="brand-mark">S</span><span>studyplus</span></a>
+      <div class="top-actions"><span id="user-chip" class="user-chip hidden"></span><button id="logout-btn" class="button button-ghost hidden" type="button">লগআউট</button></div>
+    </header>
+
+    <main>
+      <section id="auth-view" class="auth-layout">
+        <div class="hero-copy">
+          <span class="eyebrow">YOUR PERSONAL LEARNING SPACE</span>
+          <h1>পড়াশোনা হোক<br><span>আরও সহজ, আরও স্মার্ট।</span></h1>
+          <p>নিজের শেখার অগ্রগতি দেখো, MCQ অনুশীলন করো এবং লক্ষ্য অনুযায়ী প্রস্তুতি নাও।</p>
+          <div class="feature-row"><span>✓ ব্যক্তিগত ড্যাশবোর্ড</span><span>✓ MCQ অনুশীলন</span><span>✓ অগ্রগতি সংরক্ষণ</span></div>
+        </div>
+        <div class="panel auth-panel">
+          <div class="tabs"><button class="tab active" data-tab="login">লগইন</button><button class="tab" data-tab="signup">নতুন অ্যাকাউন্ট</button></div>
+          <form id="auth-form">
+            <label id="name-wrap" class="field hidden">তোমার নাম<input id="name" autocomplete="name" placeholder="নাম লিখো"></label>
+            <label class="field">ইমেইল<input id="email" type="email" autocomplete="email" placeholder="name@example.com" required></label>
+            <label class="field">পাসওয়ার্ড<input id="password" type="password" minlength="6" autocomplete="current-password" placeholder="কমপক্ষে ৬ অক্ষর" required></label>
+            <button id="auth-submit" class="button button-primary full" type="submit">লগইন করো</button>
+          </form>
+          <button id="google-btn" class="button button-google full" type="button"><b>G</b> Google দিয়ে চালিয়ে যাও</button>
+          <button id="reset-btn" class="text-button" type="button">পাসওয়ার্ড ভুলে গেছ?</button>
+          <p id="auth-message" class="message" role="status"></p>
+        </div>
+      </section>
+
+      <section id="onboarding-view" class="panel onboarding hidden">
+        <span class="eyebrow">LET'S SET UP YOUR PROFILE</span><h2>তোমার পড়াশোনার তথ্য দাও</h2>
+        <p class="muted">এই তথ্য দিয়ে তোমার শেখার জায়গাটি সাজানো হবে।</p>
+        <form id="profile-form" class="form-grid">
+          <label class="field">পূর্ণ নাম<input id="profile-name" required></label>
+          <label class="field">শিক্ষা বোর্ড<select id="board"><option value="">নির্বাচন করো</option><option>Chattogram</option><option>Dhaka</option><option>Rajshahi</option><option>Comilla</option><option>Jashore</option><option>Barishal</option><option>Sylhet</option><option>Dinajpur</option><option>Mymensingh</option><option>Madrasah</option><option>Technical</option><option>Other</option></select></label>
+          <label class="field">শ্রেণি<select id="grade" required><option value="">নির্বাচন করো</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>HSC</option></select></label>
+          <label class="field">বিভাগ<select id="group"><option value="">নির্বাচন করো</option><option>Science</option><option>Business Studies</option><option>Humanities</option><option>Not applicable</option></select></label>
+          <label class="field span-two">প্রতিষ্ঠান (ঐচ্ছিক)<input id="institution" placeholder="কলেজ/স্কুলের নাম"></label>
+          <button class="button button-primary span-two" type="submit">প্রোফাইল সংরক্ষণ করো</button>
+        </form><p id="profile-message" class="message"></p>
+      </section>
+
+      <section id="dashboard-view" class="hidden">
+        <div class="welcome"><div><span class="eyebrow">YOUR DASHBOARD</span><h1>স্বাগতম, <span id="welcome-name">শিক্ষার্থী</span>!</h1><p class="muted">আজকের শেখা শুরু করো ছোট একটি ধাপ দিয়ে।</p></div><button id="edit-profile" class="button button-ghost">প্রোফাইল সম্পাদনা</button></div>
+        <div class="stats-grid"><article class="stat-card"><span>সম্পন্ন কুইজ</span><strong id="quiz-count">0</strong><small>তোমার সংরক্ষিত ফলাফল</small></article><article class="stat-card"><span>সর্বশেষ স্কোর</span><strong id="last-score">—</strong><small>সর্বশেষ অনুশীলন</small></article><article class="stat-card"><span>শ্রেণি</span><strong id="grade-label">—</strong><small id="board-label">বোর্ড নির্ধারণ করা হয়নি</small></article></div>
+        <div class="section-heading"><div><span class="eyebrow">PRACTICE & LEARN</span><h2>তোমার শেখার জায়গা</h2></div></div>
+        <div class="learning-grid">
+          <article class="learning-card quiz-card"><div class="card-icon">✦</div><span class="tag">PRACTICE</span><h3>MCQ Practice</h3><p>নমুনা প্রশ্ন দিয়ে অনুশীলন করো এবং সঙ্গে সঙ্গে ফলাফল দেখো।</p><button id="start-quiz" class="button button-primary">কুইজ শুরু করো <span>→</span></button></article>
+          <article class="learning-card"><div class="card-icon">▤</div><span class="tag">LIBRARY</span><h3>Learning Library</h3><p>বিষয়ভিত্তিক নোট ও শেখার উপকরণ এখানে যুক্ত করা যাবে।</p><span class="coming-soon">কনটেন্ট শিগগিরই যুক্ত হবে</span></article>
+        </div>
+      </section>
+
+      <section id="quiz-view" class="panel quiz-panel hidden">
+        <div class="quiz-top"><button id="back-dashboard" class="text-button">← ড্যাশবোর্ড</button><span id="question-progress" class="tag">প্রশ্ন ১ / ৫</span></div>
+        <div class="progress-track"><div id="progress-fill"></div></div>
+        <span class="eyebrow">SAMPLE QUIZ · GENERAL SCIENCE</span><h2 id="question-text"></h2><div id="options" class="options"></div>
+        <div class="quiz-bottom"><span id="answer-feedback" class="muted"></span><button id="next-question" class="button button-primary" disabled>পরবর্তী প্রশ্ন</button></div>
+      </section>
+
+      <section id="result-view" class="panel result-panel hidden">
+        <div class="result-icon">✓</div><span class="eyebrow">QUIZ COMPLETED</span><h2>অনুশীলন সম্পন্ন!</h2><strong id="result-score" class="result-score">0/5</strong><p id="result-note" class="muted"></p><div id="review-list" class="review-list"></div><button id="result-home" class="button button-primary full">ড্যাশবোর্ডে ফিরে যাও</button>
+      </section>
+    </main>
+    <footer>© <span id="year"></span> Studyplus <span>· Learn at your own pace.</span></footer>
+  </div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
