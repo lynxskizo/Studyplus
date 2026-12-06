@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f8f6"><meta name="description" content="Studyplus — তোমার পড়াশোনার স্মার্ট সঙ্গী">
+  <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css"><title>Studyplus</title>
+</head>
+<body>
+<div id="toast" class="toast" role="status"></div>
+<section id="authView" class="auth-shell">
+  <div class="brand"><div class="brand-mark">S</div><div><b>Studyplus</b><small>Learn. Practice. Progress.</small></div></div>
+  <div class="auth-card">
+    <div class="eyebrow">WELCOME TO STUDYPLUS</div><h1 id="authTitle">পড়াশোনা শুরু হোক</h1><p class="muted">তোমার শেখার যাত্রা এক জায়গায় গুছিয়ে রাখো।</p>
+    <form id="authForm">
+      <label>ইমেইল<input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+      <label>পাসওয়ার্ড<input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="কমপক্ষে ৬ অক্ষর"></label>
+      <label id="nameField" class="hidden">তোমার নাম<input id="displayName" type="text" maxlength="60" placeholder="পূর্ণ নাম"></label>
+      <button class="primary full" id="authSubmit">লগইন</button>
+    </form>
+    <button id="googleBtn" class="google full"><span class="google-g">G</span> Continue with Google</button>
+    <div class="auth-links"><button id="forgotBtn" class="link">পাসওয়ার্ড ভুলে গেছ?</button><button id="toggleAuth" class="link">নতুন অ্যাকাউন্ট তৈরি করো</button></div>
+    <p class="tiny muted">চালিয়ে গেলে তুমি Studyplus-এর ব্যবহারের শর্ত ও গোপনীয়তা নীতিতে সম্মতি দিচ্ছ।</p>
+  </div>
+  <p class="tiny muted center">Studyplus • Academic learning platform</p>
+</section>
+
+<section id="onboardingView" class="onboarding hidden">
+  <div class="onboard-card">
+    <div class="brand"><div class="brand-mark">S</div><b>Studyplus</b></div>
+    <div class="eyebrow">LET'S SET UP YOUR PROFILE</div><h1>তোমার পড়াশোনার তথ্য দাও</h1>
+    <p class="muted">এগুলো দিয়ে তোমার জন্য উপযুক্ত বিষয় ও কনটেন্ট সাজানো হবে।</p>
+    <form id="profileForm">
+      <label>তোমার নাম<input id="profileName" required maxlength="60" placeholder="নাম লিখো"></label>
+      <label>শিক্ষা বোর্ড<select id="board" required><option value="">বোর্ড নির্বাচন</option><option>ঢাকা</option><option>চট্টগ্রাম</option><option>কুমিল্লা</option><option>রাজশাহী</option><option>যশোর</option><option>বরিশাল</option><option>সিলেট</option><option>দিনাজপুর</option><option>ময়মনসিংহ</option><option>মাদ্রাসা</option><option>কারিগরি</option><option>অন্যান্য</option></select></label>
+      <label>শ্রেণি<select id="grade" required><option value="">শ্রেণি নির্বাচন</option><option>৭ম</option><option>৮ম</option><option>৯ম</option><option>১০ম</option><option>SSC</option><option>একাদশ</option><option>দ্বাদশ</option><option>HSC</option><option>ভর্তি পরীক্ষার্থী</option></select></label>
+      <label>বিভাগ<select id="group"><option>বিজ্ঞান</option><option>মানবিক</option><option>ব্যবসায় শিক্ষা</option><option>প্রযোজ্য নয়</option></select></label>
+      <label>প্রতিষ্ঠান (ঐচ্ছিক)<input id="institution" maxlength="100" placeholder="স্কুল/কলেজের নাম"></label>
+      <button class="primary full">প্রোফাইল সংরক্ষণ</button>
+    </form>
+  </div>
+</section>
+
+<section id="appView" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">S</div><b>Studyplus</b></div>
+    <nav><button class="nav active" data-page="home">⌂ <span>ড্যাশবোর্ড</span></button><button class="nav" data-page="practice">▤ <span>MCQ Practice</span></button><button class="nav" data-page="library">▧ <span>বিষয় ও অধ্যায়</span></button><button class="nav" data-page="profile">◎ <span>আমার প্রোফাইল</span></button></nav>
+    <div class="sidebar-bottom"><button id="logoutBtn" class="nav">↪ <span>লগআউট</span></button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">STUDYPLUS / LEARNING SPACE</div><h2 id="pageTitle">ড্যাশবোর্ড</h2></div><button class="avatar" id="avatarBtn">S</button></header>
+    <section id="page-home" class="page">
+      <div class="welcome"><div><div class="eyebrow light">YOUR LEARNING JOURNEY</div><h1>চলো, আজ কিছু শিখি।</h1><p>নিয়মিত অনুশীলনই প্রস্তুতিকে শক্তিশালী করে।</p></div><div class="welcome-symbol">S+</div></div>
+      <div class="stat-grid"><article class="stat"><small>সম্পন্ন কুইজ</small><strong id="quizCount">০</strong><span>তোমার অনুশীলন</span></article><article class="stat"><small>গড় স্কোর</small><strong id="avgScore">—</strong><span>সাম্প্রতিক ফলাফল</span></article><article class="stat"><small>শ্রেণি</small><strong id="gradeStat">—</strong><span id="boardStat">বোর্ড নির্বাচন</span></article></div>
+      <div class="section-head"><div><div class="eyebrow">KEEP GOING</div><h3>দ্রুত শুরু করো</h3></div></div>
+      <div class="quick-grid"><button class="quick" data-goto="practice"><span class="quick-icon">✎</span><b>MCQ Practice</b><small>প্রশ্ন অনুশীলন করো</small></button><button class="quick" data-goto="library"><span class="quick-icon">▤</span><b>বিষয় ও অধ্যায়</b><small>শেখার বিষয় বেছে নাও</small></button><button class="quick" data-goto="profile"><span class="quick-icon">◎</span><b>প্রোফাইল</b><small>তথ্য আপডেট করো</small></button></div>
+      <div class="section-head"><div><div class="eyebrow">RECENT ACTIVITY</div><h3>সাম্প্রতিক ফলাফল</h3></div></div><div id="recentResults" class="result-list empty-state">এখনো কোনো কুইজ সম্পন্ন হয়নি।</div>
+    </section>
+    <section id="page-practice" class="page hidden"><div class="panel"><div class="eyebrow">PRACTICE ZONE</div><h3>MCQ অনুশীলন</h3><p class="muted">প্রশ্নব্যাংক থেকে একটি কুইজ বেছে নাও। বর্তমানে ডেমো কুইজ দেওয়া আছে; নিজস্ব প্রশ্ন Admin/Question Bank থেকে যোগ করতে হবে।</p><div class="quiz-card"><div><b>বাংলা সাহিত্য • নমুনা কুইজ</b><small>৫টি প্রশ্ন · তাৎক্ষণিক ফলাফল</small></div><button id="startQuiz" class="primary">শুরু করো →</button></div></div><div id="quizArea" class="panel hidden"></div></section>
+    <section id="page-library" class="page hidden"><div class="panel"><div class="eyebrow">LEARNING LIBRARY</div><h3>বিষয় ও অধ্যায়</h3><p class="muted">এখানে তোমার শ্রেণি অনুযায়ী বিষয় ও অধ্যায় যুক্ত হবে।</p><div class="library-note">প্রশ্ন ও পাঠ্যবইয়ের কনটেন্ট যুক্ত করার আগে উৎস, সংস্করণ ও কপিরাইট অনুমতি যাচাই করো। NCTB/বোর্ডের উন্মুক্ত তথ্য ব্যবহার করলেও পুরো বই বা কোচিংয়ের মালিকানাধীন প্রশ্ন অনুমতি ছাড়া কপি করা যাবে না।</div></div></section>
+    <section id="page-profile" class="page hidden"><div class="panel"><div class="eyebrow">YOUR ACCOUNT</div><h3>আমার প্রোফাইল</h3><form id="editProfile" class="profile-grid"><label>নাম<input id="editName" required></label><label>বোর্ড<input id="editBoard" required></label><label>শ্রেণি<input id="editGrade" required></label><label>বিভাগ<input id="editGroup"></label><label>প্রতিষ্ঠান<input id="editInstitution"></label><label>ইমেইল<input id="editEmail" disabled></label><button class="primary">পরিবর্তন সংরক্ষণ</button></form></div></section>
+  </main>
+</section>
+<script type="module" src="./js/app.js"></script>
+</body></html>
