@@ -1,83 +1,55 @@
 <!doctype html>
 <html lang="bn">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fc">
-  <meta name="description" content="Studyplus — তোমার পড়াশোনার স্মার্ট সঙ্গী">
-  <title>Studyplus — Learn smarter</title>
-  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8fc"><title>Studyplus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{font-family:'Hind Siliguri',Inter,sans-serif;color:#19233a;background:#f7f8fc;--blue:#4d5ff3;--muted:#7c8498;--line:#e8ebf3}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#edf0ff,transparent 32%),#f7f8fc}.wrap{max-width:1080px;margin:auto;padding:0 22px}.top{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font:800 22px Inter;color:#202944;text-decoration:none;display:flex;gap:10px;align-items:center}.mark{display:grid;place-items:center;background:var(--blue);color:white;width:34px;height:34px;border-radius:11px}.actions{display:flex;gap:10px;align-items:center}.hidden{display:none!important}main{min-height:calc(100vh - 130px);padding:38px 0}.auth{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;min-height:570px}.hero h1{font-size:clamp(38px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 span{color:var(--blue)}.hero p{font-size:17px;line-height:1.8;color:#6f7890;max-width:480px}.eyebrow{font:700 10px Inter;letter-spacing:1.5px;color:var(--blue)}.panel,.card{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 15px 45px #26345c0b}.authbox{padding:26px}.tabs{display:flex;background:#f1f3f9;padding:4px;border-radius:11px;margin-bottom:22px}.tab{flex:1;border:0;background:none;padding:10px;border-radius:8px;font:600 14px inherit;color:#747d91}.tab.active{background:white;box-shadow:0 2px 8px #0000000c;color:#26314e}.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;margin-bottom:15px}.field input,.field select{height:45px;border:1px solid #e2e6ef;border-radius:10px;padding:0 12px;font:14px inherit;background:white;color:#26314e;min-width:0}.btn{border:0;border-radius:10px;padding:12px 17px;font:600 14px inherit;cursor:pointer}.primary{background:var(--blue);color:white}.soft{background:#eef0ff;color:#4655d9}.outline{background:white;border:1px solid var(--line);color:#39435d}.full{width:100%}.textbtn{border:0;background:none;color:var(--blue);padding:12px 0;cursor:pointer;font:600 13px inherit}.message{font-size:13px;color:#cf4b55;min-height:18px}.profile{max-width:690px;margin:20px auto;padding:28px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.span2{grid-column:span 2}.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px}.welcome h1{font-size:32px;margin:7px 0}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:25px 0 40px}.stat{padding:19px;background:white;border:1px solid var(--line);border-radius:15px}.stat small{display:block;color:var(--muted)}.stat strong{display:block;font:800 27px Inter;margin:8px 0}.section{margin:30px 0 15px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{padding:22px;box-shadow:none}.card h3{font-size:22px;margin:8px 0}.card p{color:var(--muted);line-height:1.65}.tag{font:700 10px Inter;letter-spacing:1px;color:var(--blue)}.quiz{max-width:720px;margin:0 auto;padding:26px}.quiztop{display:flex;justify-content:space-between;align-items:center}.bar{height:6px;background:#eef0f6;border-radius:8px;margin:20px 0 26px;overflow:hidden}.bar div{height:100%;background:var(--blue);width:0}.quiz h2{font-size:24px;line-height:1.5}.option{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:13px;margin:9px 0;border:1px solid var(--line);border-radius:11px;background:white;font:15px inherit;cursor:pointer;color:#303b55}.option.selected{border-color:var(--blue);background:#f4f5ff}.option.correct{border-color:#25a56b;background:#effaf4}.option.wrong{border-color:#df6666;background:#fff4f4}.letter{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#f0f2f8;font:700 12px Inter;flex:none}.quizfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}.result{text-align:center;max-width:720px;margin:auto;padding:28px}.score{font:800 48px Inter;color:var(--blue);display:block;margin:10px}footer{border-top:1px solid var(--line);padding:20px 0;color:#9399a8;font-size:12px}
+@media(max-width:720px){.wrap{padding:0 16px}.auth{grid-template-columns:1fr;gap:24px;padding:15px 0}.hero h1{font-size:39px}.hero p{font-size:15px}.stats{grid-template-columns:1fr;gap:9px;margin:20px 0 28px}.stat{padding:14px}.cards{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}.grid2{grid-template-columns:1fr}.span2{grid-column:auto}.profile,.quiz,.result{padding:20px 16px}main{padding:25px 0}.quizfoot{align-items:stretch;flex-direction:column}.quizfoot .btn{width:100%}}
+</style>
 </head>
-<body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="./"><span class="brand-mark">S</span><span>studyplus</span></a>
-      <div class="top-actions"><span id="user-chip" class="user-chip hidden"></span><button id="logout-btn" class="button button-ghost hidden" type="button">লগআউট</button></div>
-    </header>
-
-    <main>
-      <section id="auth-view" class="auth-layout">
-        <div class="hero-copy">
-          <span class="eyebrow">YOUR PERSONAL LEARNING SPACE</span>
-          <h1>পড়াশোনা হোক<br><span>আরও সহজ, আরও স্মার্ট।</span></h1>
-          <p>নিজের শেখার অগ্রগতি দেখো, MCQ অনুশীলন করো এবং লক্ষ্য অনুযায়ী প্রস্তুতি নাও।</p>
-          <div class="feature-row"><span>✓ ব্যক্তিগত ড্যাশবোর্ড</span><span>✓ MCQ অনুশীলন</span><span>✓ অগ্রগতি সংরক্ষণ</span></div>
-        </div>
-        <div class="panel auth-panel">
-          <div class="tabs"><button class="tab active" data-tab="login">লগইন</button><button class="tab" data-tab="signup">নতুন অ্যাকাউন্ট</button></div>
-          <form id="auth-form">
-            <label id="name-wrap" class="field hidden">তোমার নাম<input id="name" autocomplete="name" placeholder="নাম লিখো"></label>
-            <label class="field">ইমেইল<input id="email" type="email" autocomplete="email" placeholder="name@example.com" required></label>
-            <label class="field">পাসওয়ার্ড<input id="password" type="password" minlength="6" autocomplete="current-password" placeholder="কমপক্ষে ৬ অক্ষর" required></label>
-            <button id="auth-submit" class="button button-primary full" type="submit">লগইন করো</button>
-          </form>
-          <button id="google-btn" class="button button-google full" type="button"><b>G</b> Google দিয়ে চালিয়ে যাও</button>
-          <button id="reset-btn" class="text-button" type="button">পাসওয়ার্ড ভুলে গেছ?</button>
-          <p id="auth-message" class="message" role="status"></p>
-        </div>
-      </section>
-
-      <section id="onboarding-view" class="panel onboarding hidden">
-        <span class="eyebrow">LET'S SET UP YOUR PROFILE</span><h2>তোমার পড়াশোনার তথ্য দাও</h2>
-        <p class="muted">এই তথ্য দিয়ে তোমার শেখার জায়গাটি সাজানো হবে।</p>
-        <form id="profile-form" class="form-grid">
-          <label class="field">পূর্ণ নাম<input id="profile-name" required></label>
-          <label class="field">শিক্ষা বোর্ড<select id="board"><option value="">নির্বাচন করো</option><option>Chattogram</option><option>Dhaka</option><option>Rajshahi</option><option>Comilla</option><option>Jashore</option><option>Barishal</option><option>Sylhet</option><option>Dinajpur</option><option>Mymensingh</option><option>Madrasah</option><option>Technical</option><option>Other</option></select></label>
-          <label class="field">শ্রেণি<select id="grade" required><option value="">নির্বাচন করো</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>HSC</option></select></label>
-          <label class="field">বিভাগ<select id="group"><option value="">নির্বাচন করো</option><option>Science</option><option>Business Studies</option><option>Humanities</option><option>Not applicable</option></select></label>
-          <label class="field span-two">প্রতিষ্ঠান (ঐচ্ছিক)<input id="institution" placeholder="কলেজ/স্কুলের নাম"></label>
-          <button class="button button-primary span-two" type="submit">প্রোফাইল সংরক্ষণ করো</button>
-        </form><p id="profile-message" class="message"></p>
-      </section>
-
-      <section id="dashboard-view" class="hidden">
-        <div class="welcome"><div><span class="eyebrow">YOUR DASHBOARD</span><h1>স্বাগতম, <span id="welcome-name">শিক্ষার্থী</span>!</h1><p class="muted">আজকের শেখা শুরু করো ছোট একটি ধাপ দিয়ে।</p></div><button id="edit-profile" class="button button-ghost">প্রোফাইল সম্পাদনা</button></div>
-        <div class="stats-grid"><article class="stat-card"><span>সম্পন্ন কুইজ</span><strong id="quiz-count">0</strong><small>তোমার সংরক্ষিত ফলাফল</small></article><article class="stat-card"><span>সর্বশেষ স্কোর</span><strong id="last-score">—</strong><small>সর্বশেষ অনুশীলন</small></article><article class="stat-card"><span>শ্রেণি</span><strong id="grade-label">—</strong><small id="board-label">বোর্ড নির্ধারণ করা হয়নি</small></article></div>
-        <div class="section-heading"><div><span class="eyebrow">PRACTICE & LEARN</span><h2>তোমার শেখার জায়গা</h2></div></div>
-        <div class="learning-grid">
-          <article class="learning-card quiz-card"><div class="card-icon">✦</div><span class="tag">PRACTICE</span><h3>MCQ Practice</h3><p>নমুনা প্রশ্ন দিয়ে অনুশীলন করো এবং সঙ্গে সঙ্গে ফলাফল দেখো।</p><button id="start-quiz" class="button button-primary">কুইজ শুরু করো <span>→</span></button></article>
-          <article class="learning-card"><div class="card-icon">▤</div><span class="tag">LIBRARY</span><h3>Learning Library</h3><p>বিষয়ভিত্তিক নোট ও শেখার উপকরণ এখানে যুক্ত করা যাবে।</p><span class="coming-soon">কনটেন্ট শিগগিরই যুক্ত হবে</span></article>
-        </div>
-      </section>
-
-      <section id="quiz-view" class="panel quiz-panel hidden">
-        <div class="quiz-top"><button id="back-dashboard" class="text-button">← ড্যাশবোর্ড</button><span id="question-progress" class="tag">প্রশ্ন ১ / ৫</span></div>
-        <div class="progress-track"><div id="progress-fill"></div></div>
-        <span class="eyebrow">SAMPLE QUIZ · GENERAL SCIENCE</span><h2 id="question-text"></h2><div id="options" class="options"></div>
-        <div class="quiz-bottom"><span id="answer-feedback" class="muted"></span><button id="next-question" class="button button-primary" disabled>পরবর্তী প্রশ্ন</button></div>
-      </section>
-
-      <section id="result-view" class="panel result-panel hidden">
-        <div class="result-icon">✓</div><span class="eyebrow">QUIZ COMPLETED</span><h2>অনুশীলন সম্পন্ন!</h2><strong id="result-score" class="result-score">0/5</strong><p id="result-note" class="muted"></p><div id="review-list" class="review-list"></div><button id="result-home" class="button button-primary full">ড্যাশবোর্ডে ফিরে যাও</button>
-      </section>
-    </main>
-    <footer>© <span id="year"></span> Studyplus <span>· Learn at your own pace.</span></footer>
-  </div>
-  <script type="module" src="./js/app.js"></script>
-</body>
-</html>
+<body><div class="wrap">
+<header class="top"><a class="brand" href="./"><span class="mark">S</span>studyplus</a><div class="actions"><span id="userEmail" class="muted"></span><button id="logout" class="btn soft hidden">লগআউট</button></div></header>
+<main>
+<section id="authView" class="auth">
+<div class="hero"><span class="eyebrow">YOUR PERSONAL LEARNING SPACE</span><h1>পড়াশোনা হোক<br><span>আরও সহজ, আরও স্মার্ট।</span></h1><p>নিজের শেখার অগ্রগতি দেখো, MCQ অনুশীলন করো এবং লক্ষ্য অনুযায়ী প্রস্তুতি নাও।</p></div>
+<div class="panel authbox"><div class="tabs"><button class="tab active" data-mode="login">লগইন</button><button class="tab" data-mode="signup">নতুন অ্যাকাউন্ট</button></div>
+<form id="authForm"><label id="nameField" class="field hidden">তোমার নাম<input id="authName" placeholder="নাম লিখো"></label><label class="field">ইমেইল<input id="email" type="email" required placeholder="name@example.com"></label><label class="field">পাসওয়ার্ড<input id="password" type="password" minlength="6" required placeholder="কমপক্ষে ৬ অক্ষর"></label><button id="authSubmit" class="btn primary full">লগইন করো</button></form>
+<button id="google" class="btn outline full" style="margin-top:10px">Google দিয়ে চালিয়ে যাও</button><button id="reset" class="textbtn">পাসওয়ার্ড ভুলে গেছ?</button><p id="authMsg" class="message"></p></div></section>
+<section id="profileView" class="panel profile hidden"><span class="eyebrow">PROFILE SETUP</span><h2>তোমার পড়াশোনার তথ্য</h2><p class="muted">প্রতিষ্ঠানের নাম ঐচ্ছিক।</p><form id="profileForm" class="grid2">
+<label class="field">নাম<input id="pName" required></label><label class="field">বোর্ড<select id="pBoard"><option value="">নির্বাচন</option><option>Chattogram</option><option>Dhaka</option><option>Rajshahi</option><option>Comilla</option><option>Jashore</option><option>Barishal</option><option>Sylhet</option><option>Dinajpur</option><option>Mymensingh</option><option>Madrasah</option><option>Technical</option><option>Other</option></select></label>
+<label class="field">শ্রেণি<select id="pGrade" required><option value="">নির্বাচন</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>HSC</option></select></label><label class="field">বিভাগ<select id="pGroup"><option value="">নির্বাচন</option><option>Science</option><option>Business Studies</option><option>Humanities</option><option>Not applicable</option></select></label>
+<label class="field span2">প্রতিষ্ঠান (ঐচ্ছিক)<input id="pInstitution"></label><button class="btn primary span2">সংরক্ষণ করো</button></form><p id="profileMsg" class="message"></p></section>
+<section id="dashView" class="hidden"><div class="welcome"><div><span class="eyebrow">YOUR DASHBOARD</span><h1>স্বাগতম, <span id="welcomeName">শিক্ষার্থী</span>!</h1><p class="muted">আজকের শেখা শুরু করো ছোট একটি ধাপ দিয়ে।</p></div><button id="editProfile" class="btn soft">প্রোফাইল সম্পাদনা</button></div>
+<div class="stats"><div class="stat"><small>সম্পন্ন কুইজ</small><strong id="quizCount">0</strong><small>সংরক্ষিত ফলাফল</small></div><div class="stat"><small>সর্বশেষ স্কোর</small><strong id="lastScore">—</strong><small>সর্বশেষ অনুশীলন</small></div><div class="stat"><small>শ্রেণি</small><strong id="gradeText">—</strong><small id="boardText">বোর্ড</small></div></div>
+<div class="section"><span class="eyebrow">PRACTICE & LEARN</span><h2>তোমার শেখার জায়গা</h2></div><div class="cards"><article class="card"><span class="tag">PRACTICE</span><h3>MCQ Practice</h3><p>প্রশ্নের উত্তর দাও, তাৎক্ষণিক ব্যাখ্যা ও ফলাফল দেখো।</p><button id="startQuiz" class="btn primary">কুইজ শুরু করো →</button></article><article class="card"><span class="tag">LIBRARY</span><h3>Learning Library</h3><p>বিষয়ভিত্তিক নোট ও শেখার উপকরণ পরবর্তী সংস্করণে যুক্ত হবে।</p></article></div></section>
+<section id="quizView" class="panel quiz hidden"><div class="quiztop"><button id="back" class="textbtn">← ড্যাশবোর্ড</button><span id="progressText" class="tag"></span></div><div class="bar"><div id="barFill"></div></div><span class="eyebrow">MCQ PRACTICE</span><h2 id="question"></h2><div id="options"></div><div class="quizfoot"><span id="feedback" class="muted"></span><button id="next" class="btn primary" disabled>পরবর্তী প্রশ্ন</button></div></section>
+<section id="resultView" class="panel result hidden"><span class="eyebrow">QUIZ COMPLETED</span><h2>অনুশীলন সম্পন্ন!</h2><strong id="score" class="score"></strong><p id="resultMsg" class="muted"></p><div id="review"></div><button id="home" class="btn primary full">ড্যাশবোর্ডে ফিরে যাও</button></section>
+</main><footer>© <span id="year"></span> Studyplus · Learn at your own pace.</footer></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,sendPasswordResetEmail,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,collection,addDoc,query,where,getDocs,orderBy,limit,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const config={apiKey:"AIzaSyDkIfA6OTyao6mpZEkrag7iqzJ3UHoqNQA",authDomain:"studyplus-lynx.firebaseapp.com",projectId:"studyplus-lynx",storageBucket:"studyplus-lynx.firebasestorage.app",messagingSenderId:"633587169472",appId:"1:633587169472:web:4a6ae745bb243b8556d525",measurementId:"G-HJCE7JH144"};
+const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
+const viewIds=["authView","profileView","dashView","quizView","resultView"];function show(id){viewIds.forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+$("year").textContent=new Date().getFullYear();let mode="login",user=null,profile=null,qs=[],qi=0,answers=[];
+const sample=[{q:"উদ্ভিদ কোষে সালোকসংশ্লেষণ কোথায় হয়?",o:["মাইটোকন্ড্রিয়া","ক্লোরোপ্লাস্ট","রাইবোসোম","গলজি বডি"],a:1,e:"ক্লোরোপ্লাস্টে ক্লোরোফিল থাকে; এখানে সালোকসংশ্লেষণ ঘটে।"},{q:"কোষের শক্তি উৎপাদনের সঙ্গে কোন অঙ্গাণু যুক্ত?",o:["মাইটোকন্ড্রিয়া","লাইসোসোম","কেন্দ্রিকা","ভ্যাকুওল"],a:0,e:"মাইটোকন্ড্রিয়া ATP উৎপাদনে ভূমিকা রাখে।"},{q:"DNA-এর পূর্ণরূপ কী?",o:["ডিঅক্সিরাইবোনিউক্লিক অ্যাসিড","রাইবোনিউক্লিক অ্যাসিড","অ্যামিনো অ্যাসিড","অ্যাডেনোসিন ডাইফসফেট"],a:0,e:"DNA-এর পূর্ণরূপ Deoxyribonucleic acid।"},{q:"কোষের নিয়ন্ত্রণকেন্দ্র বলা হয় কাকে?",o:["কোষপ্রাচীর","সাইটোপ্লাজম","নিউক্লিয়াস","রাইবোসোম"],a:2,e:"নিউক্লিয়াস কোষের কার্যক্রম নিয়ন্ত্রণ করে।"},{q:"প্রোটিন সংশ্লেষণের স্থান কোনটি?",o:["রাইবোসোম","লাইসোসোম","সেন্ট্রিওল","ভ্যাকুওল"],a:0,e:"রাইবোসোমে প্রোটিন সংশ্লেষণ হয়।"}];
+const say=(id,t)=>$(id).textContent=t||"";function err(e){return({"auth/invalid-credential":"ইমেইল বা পাসওয়ার্ড সঠিক নয়।","auth/unauthorized-domain":"Firebase-এ এই domain অনুমোদন করো।","auth/email-already-in-use":"এই ইমেইলে অ্যাকাউন্ট আছে।","auth/weak-password":"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।"})[e.code]||e.message||"সমস্যা হয়েছে।";}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));$("nameField").classList.toggle("hidden",mode!=="signup");$("authSubmit").textContent=mode==="signup"?"অ্যাকাউন্ট তৈরি করো":"লগইন করো";});
+$("authForm").onsubmit=async e=>{e.preventDefault();try{if(mode==="signup"){let c=await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);let n=$("authName").value.trim();if(n)await updateProfile(c.user,{displayName:n});}else await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);}catch(x){say("authMsg",err(x));}};
+$("google").onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){say("authMsg",err(e));}};
+$("reset").onclick=async()=>{if(!$("email").value.trim())return say("authMsg","আগে ইমেইল লিখো।");try{await sendPasswordResetEmail(auth,$("email").value.trim());say("authMsg","রিসেট ইমেইল পাঠানো হয়েছে।");}catch(e){say("authMsg",err(e));}};
+$("logout").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{user=u;$("logout").classList.toggle("hidden",!u);$("userEmail").textContent=u?.email||"";if(!u){show("authView");return;}try{let s=await getDoc(doc(db,"users",u.uid));if(s.exists()){profile=s.data();dashboard();}else{$("pName").value=u.displayName||"";show("profileView");}}catch(e){say("profileMsg",err(e));show("profileView");}});
+$("profileForm").onsubmit=async e=>{e.preventDefault();try{profile={name:$("pName").value.trim(),board:$("pBoard").value,grade:$("pGrade").value,group:$("pGroup").value,institution:$("pInstitution").value.trim(),updatedAt:serverTimestamp()};await setDoc(doc(db,"users",user.uid),profile,{merge:true});dashboard();}catch(e){say("profileMsg",err(e));}};
+async function dashboard(){show("dashView");$("welcomeName").textContent=profile?.name||user.displayName||"শিক্ষার্থী";$("gradeText").textContent=profile?.grade||"—";$("boardText").textContent=profile?.board||"বোর্ড নির্ধারিত নয়";try{let s=await getDocs(query(collection(db,"quizResults"),where("uid","==",user.uid),orderBy("createdAt","desc"),limit(20)));$("quizCount").textContent=s.size;$("lastScore").textContent=s.empty?"—":`${s.docs[0].data().score}/${s.docs[0].data().total}`;}catch{$("quizCount").textContent="—";}}
+$("editProfile").onclick=()=>{for(let [id,key] of [["pName","name"],["pBoard","board"],["pGrade","grade"],["pGroup","group"],["pInstitution","institution"]])$(id).value=profile?.[key]||"";show("profileView");};
+$("startQuiz").onclick=async()=>{try{const s=await getDocs(query(collection(db,"questions"),where("published","==",true),limit(20)));qs=s.docs.map(d=>d.data()).filter(q=>q.question&&Array.isArray(q.options)&&Number.isInteger(q.answer));}catch{qs=[];}if(qs.length<1)qs=[...sample];qs=qs.slice(0,20);qi=0;answers=[];show("quizView");renderQ();};
+function renderQ(){let q=qs[qi];$("progressText").textContent=`প্রশ্ন ${qi+1}/${qs.length}`;$("barFill").style.width=`${(qi+1)/qs.length*100}%`;$("question").textContent=q.question||q.q;$("options").innerHTML="";say("feedback","");$("next").disabled=true;$("next").textContent=qi===qs.length-1?"ফলাফল দেখো":"পরবর্তী প্রশ্ন";(q.options||q.o).forEach((v,i)=>{let b=document.createElement("button");b.className="option";let l=document.createElement("span");l.className="letter";l.textContent="ABCD"[i]||i+1;let t=document.createElement("span");t.textContent=v;b.append(l,t);b.onclick=()=>choose(i);$("options").append(b);});}
+function choose(i){if(answers[qi]!==undefined)return;answers[qi]=i;let q=qs[qi],a=q.answer??q.a;[...$("options").children].forEach((b,j)=>{b.disabled=true;if(j===a)b.classList.add("correct");if(j===i&&i!==a)b.classList.add("wrong");});say("feedback",i===a?"সঠিক! ":"সঠিক উত্তর: "+(q.options||q.o)[a]+". "+(q.explanation||q.e||""));$("next").disabled=false;}
+$("next").onclick=async()=>{if(answers[qi]===undefined)return;if(qi<qs.length-1){qi++;renderQ();return;}let score=answers.reduce((n,a,i)=>n+(a===(qs[i].answer??qs[i].a)?1:0),0);$("score").textContent=`${score}/${qs.length}`;$("resultMsg").textContent=`তোমার স্কোর ${Math.round(score/qs.length*100)}%।`;let review=$("review");review.innerHTML="";qs.forEach((q,i)=>{let d=document.createElement("p");d.textContent=`${i+1}. ${q.question||q.q} — সঠিক উত্তর: ${(q.options||q.o)[q.answer??q.a]}`;review.append(d);});show("resultView");try{await addDoc(collection(db,"quizResults"),{uid:user.uid,score,total:qs.length,answers,createdAt:serverTimestamp()});}catch(e){$("resultMsg").textContent+=" ফলাফল সংরক্ষণ হয়নি।";}};
+$("back").onclick=dashboard;$("home").onclick=dashboard;
+</script></body></html>
