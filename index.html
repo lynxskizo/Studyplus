@@ -1,55 +1,2639 @@
-<!doctype html>
-<html lang="bn">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8fc"><title>Studyplus</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{font-family:'Hind Siliguri',Inter,sans-serif;color:#19233a;background:#f7f8fc;--blue:#4d5ff3;--muted:#7c8498;--line:#e8ebf3}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#edf0ff,transparent 32%),#f7f8fc}.wrap{max-width:1080px;margin:auto;padding:0 22px}.top{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font:800 22px Inter;color:#202944;text-decoration:none;display:flex;gap:10px;align-items:center}.mark{display:grid;place-items:center;background:var(--blue);color:white;width:34px;height:34px;border-radius:11px}.actions{display:flex;gap:10px;align-items:center}.hidden{display:none!important}main{min-height:calc(100vh - 130px);padding:38px 0}.auth{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;min-height:570px}.hero h1{font-size:clamp(38px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 span{color:var(--blue)}.hero p{font-size:17px;line-height:1.8;color:#6f7890;max-width:480px}.eyebrow{font:700 10px Inter;letter-spacing:1.5px;color:var(--blue)}.panel,.card{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 15px 45px #26345c0b}.authbox{padding:26px}.tabs{display:flex;background:#f1f3f9;padding:4px;border-radius:11px;margin-bottom:22px}.tab{flex:1;border:0;background:none;padding:10px;border-radius:8px;font:600 14px inherit;color:#747d91}.tab.active{background:white;box-shadow:0 2px 8px #0000000c;color:#26314e}.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;margin-bottom:15px}.field input,.field select{height:45px;border:1px solid #e2e6ef;border-radius:10px;padding:0 12px;font:14px inherit;background:white;color:#26314e;min-width:0}.btn{border:0;border-radius:10px;padding:12px 17px;font:600 14px inherit;cursor:pointer}.primary{background:var(--blue);color:white}.soft{background:#eef0ff;color:#4655d9}.outline{background:white;border:1px solid var(--line);color:#39435d}.full{width:100%}.textbtn{border:0;background:none;color:var(--blue);padding:12px 0;cursor:pointer;font:600 13px inherit}.message{font-size:13px;color:#cf4b55;min-height:18px}.profile{max-width:690px;margin:20px auto;padding:28px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.span2{grid-column:span 2}.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px}.welcome h1{font-size:32px;margin:7px 0}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:25px 0 40px}.stat{padding:19px;background:white;border:1px solid var(--line);border-radius:15px}.stat small{display:block;color:var(--muted)}.stat strong{display:block;font:800 27px Inter;margin:8px 0}.section{margin:30px 0 15px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{padding:22px;box-shadow:none}.card h3{font-size:22px;margin:8px 0}.card p{color:var(--muted);line-height:1.65}.tag{font:700 10px Inter;letter-spacing:1px;color:var(--blue)}.quiz{max-width:720px;margin:0 auto;padding:26px}.quiztop{display:flex;justify-content:space-between;align-items:center}.bar{height:6px;background:#eef0f6;border-radius:8px;margin:20px 0 26px;overflow:hidden}.bar div{height:100%;background:var(--blue);width:0}.quiz h2{font-size:24px;line-height:1.5}.option{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:13px;margin:9px 0;border:1px solid var(--line);border-radius:11px;background:white;font:15px inherit;cursor:pointer;color:#303b55}.option.selected{border-color:var(--blue);background:#f4f5ff}.option.correct{border-color:#25a56b;background:#effaf4}.option.wrong{border-color:#df6666;background:#fff4f4}.letter{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#f0f2f8;font:700 12px Inter;flex:none}.quizfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}.result{text-align:center;max-width:720px;margin:auto;padding:28px}.score{font:800 48px Inter;color:var(--blue);display:block;margin:10px}footer{border-top:1px solid var(--line);padding:20px 0;color:#9399a8;font-size:12px}
-@media(max-width:720px){.wrap{padding:0 16px}.auth{grid-template-columns:1fr;gap:24px;padding:15px 0}.hero h1{font-size:39px}.hero p{font-size:15px}.stats{grid-template-columns:1fr;gap:9px;margin:20px 0 28px}.stat{padding:14px}.cards{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}.grid2{grid-template-columns:1fr}.span2{grid-column:auto}.profile,.quiz,.result{padding:20px 16px}main{padding:25px 0}.quizfoot{align-items:stretch;flex-direction:column}.quizfoot .btn{width:100%}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studyplus — Modern Academic & MCQ Learning Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #FAFAFB;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3F4F6;
+      --bg-muted: #E5E7EB;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-light: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #EFF6FF;
+      --accent-border: #BFDBFE;
+      --success: #059669;
+      --success-bg: #ECFDF5;
+      --warning: #D97706;
+      --warning-bg: #FFFBEB;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: 'Inter', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+      --transition: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Layout Containers */
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Announcement Banner */
+    .top-banner {
+      background: var(--text-primary);
+      color: #F8FAFC;
+      font-size: 13px;
+      padding: 8px 16px;
+      text-align: center;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .top-banner.visible { display: flex; }
+    .banner-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Navigation Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (min-width: 860px) {
+      .nav-links { display: flex; }
+    }
+    .nav-link {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    @media (min-width: 860px) {
+      .mobile-menu-btn { display: none; }
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 20px 18px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .mobile-drawer.open { display: flex; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-light);
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #FECACA;
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: #FEE2E2;
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+    .btn-lg {
+      padding: 12px 22px;
+      font-size: 15px;
+    }
+
+    /* Views & Sections */
+    .view-panel {
+      display: none;
+      flex: 1;
+    }
+    .view-panel.active {
+      display: block;
+    }
+    .section-block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .section-block:last-child {
+      border-bottom: none;
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 28px;
+    }
+    @media (min-width: 640px) {
+      .section-header-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 640px;
+    }
+
+    /* Hero */
+    .hero-section {
+      padding: 64px 0 56px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-size: clamp(28px, 4.2vw, 44px);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+    .hero-subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-preview-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .stat-mini-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .stat-mini-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .stat-mini-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 860px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .card-hover:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+    .card-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .card-body {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+    }
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .badge-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #A7F3D0;
+    }
+    .badge-warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: #FDE68A;
+    }
+    .badge-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #FECACA;
+    }
+
+    /* Forms & Inputs */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .form-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .form-input, .form-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 14px;
+      transition: var(--transition);
+    }
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Class Pills */
+    .class-pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .class-pill {
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .class-pill:hover, .class-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* FAQ Accordion */
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      padding: 16px 20px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .faq-answer {
+      padding: 0 20px 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      display: none;
+      border-top: 1px solid var(--bg-subtle);
+      padding-top: 12px;
+    }
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* Practice & Quiz Interface */
+    .filter-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+    .quiz-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 900px) {
+      .quiz-workspace {
+        grid-template-columns: 1fr 270px;
+        align-items: start;
+      }
+    }
+    .question-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-xs);
+    }
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 15px;
+    }
+    .option-btn:hover:not(.locked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 500;
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #065F46;
+      font-weight: 500;
+    }
+    .option-btn.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #991B1B;
+    }
+    .option-key {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      display: inline-grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+      background: var(--bg-page);
+    }
+    .explanation-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent);
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .q-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .q-nav-item {
+      height: 34px;
+      border-radius: 5px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .q-nav-item.current {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .q-nav-item.answered {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(2px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 460px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    /* Toast & Alerts */
+    .alert {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .alert.visible { display: block; }
+    .alert-error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #FECACA;
+    }
+    .alert-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #A7F3D0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      background: var(--text-primary);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      box-shadow: var(--shadow-md);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Empty & Loading States */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--border-strong);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+    }
+    th {
+      background: var(--bg-subtle);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Footer */
+    .footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      padding: 40px 0 28px;
+      margin-top: auto;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 1.6fr 1fr 1fr; }
+    }
+  </style>
 </head>
-<body><div class="wrap">
-<header class="top"><a class="brand" href="./"><span class="mark">S</span>studyplus</a><div class="actions"><span id="userEmail" class="muted"></span><button id="logout" class="btn soft hidden">লগআউট</button></div></header>
-<main>
-<section id="authView" class="auth">
-<div class="hero"><span class="eyebrow">YOUR PERSONAL LEARNING SPACE</span><h1>পড়াশোনা হোক<br><span>আরও সহজ, আরও স্মার্ট।</span></h1><p>নিজের শেখার অগ্রগতি দেখো, MCQ অনুশীলন করো এবং লক্ষ্য অনুযায়ী প্রস্তুতি নাও।</p></div>
-<div class="panel authbox"><div class="tabs"><button class="tab active" data-mode="login">লগইন</button><button class="tab" data-mode="signup">নতুন অ্যাকাউন্ট</button></div>
-<form id="authForm"><label id="nameField" class="field hidden">তোমার নাম<input id="authName" placeholder="নাম লিখো"></label><label class="field">ইমেইল<input id="email" type="email" required placeholder="name@example.com"></label><label class="field">পাসওয়ার্ড<input id="password" type="password" minlength="6" required placeholder="কমপক্ষে ৬ অক্ষর"></label><button id="authSubmit" class="btn primary full">লগইন করো</button></form>
-<button id="google" class="btn outline full" style="margin-top:10px">Google দিয়ে চালিয়ে যাও</button><button id="reset" class="textbtn">পাসওয়ার্ড ভুলে গেছ?</button><p id="authMsg" class="message"></p></div></section>
-<section id="profileView" class="panel profile hidden"><span class="eyebrow">PROFILE SETUP</span><h2>তোমার পড়াশোনার তথ্য</h2><p class="muted">প্রতিষ্ঠানের নাম ঐচ্ছিক।</p><form id="profileForm" class="grid2">
-<label class="field">নাম<input id="pName" required></label><label class="field">বোর্ড<select id="pBoard"><option value="">নির্বাচন</option><option>Chattogram</option><option>Dhaka</option><option>Rajshahi</option><option>Comilla</option><option>Jashore</option><option>Barishal</option><option>Sylhet</option><option>Dinajpur</option><option>Mymensingh</option><option>Madrasah</option><option>Technical</option><option>Other</option></select></label>
-<label class="field">শ্রেণি<select id="pGrade" required><option value="">নির্বাচন</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>HSC</option></select></label><label class="field">বিভাগ<select id="pGroup"><option value="">নির্বাচন</option><option>Science</option><option>Business Studies</option><option>Humanities</option><option>Not applicable</option></select></label>
-<label class="field span2">প্রতিষ্ঠান (ঐচ্ছিক)<input id="pInstitution"></label><button class="btn primary span2">সংরক্ষণ করো</button></form><p id="profileMsg" class="message"></p></section>
-<section id="dashView" class="hidden"><div class="welcome"><div><span class="eyebrow">YOUR DASHBOARD</span><h1>স্বাগতম, <span id="welcomeName">শিক্ষার্থী</span>!</h1><p class="muted">আজকের শেখা শুরু করো ছোট একটি ধাপ দিয়ে।</p></div><button id="editProfile" class="btn soft">প্রোফাইল সম্পাদনা</button></div>
-<div class="stats"><div class="stat"><small>সম্পন্ন কুইজ</small><strong id="quizCount">0</strong><small>সংরক্ষিত ফলাফল</small></div><div class="stat"><small>সর্বশেষ স্কোর</small><strong id="lastScore">—</strong><small>সর্বশেষ অনুশীলন</small></div><div class="stat"><small>শ্রেণি</small><strong id="gradeText">—</strong><small id="boardText">বোর্ড</small></div></div>
-<div class="section"><span class="eyebrow">PRACTICE & LEARN</span><h2>তোমার শেখার জায়গা</h2></div><div class="cards"><article class="card"><span class="tag">PRACTICE</span><h3>MCQ Practice</h3><p>প্রশ্নের উত্তর দাও, তাৎক্ষণিক ব্যাখ্যা ও ফলাফল দেখো।</p><button id="startQuiz" class="btn primary">কুইজ শুরু করো →</button></article><article class="card"><span class="tag">LIBRARY</span><h3>Learning Library</h3><p>বিষয়ভিত্তিক নোট ও শেখার উপকরণ পরবর্তী সংস্করণে যুক্ত হবে।</p></article></div></section>
-<section id="quizView" class="panel quiz hidden"><div class="quiztop"><button id="back" class="textbtn">← ড্যাশবোর্ড</button><span id="progressText" class="tag"></span></div><div class="bar"><div id="barFill"></div></div><span class="eyebrow">MCQ PRACTICE</span><h2 id="question"></h2><div id="options"></div><div class="quizfoot"><span id="feedback" class="muted"></span><button id="next" class="btn primary" disabled>পরবর্তী প্রশ্ন</button></div></section>
-<section id="resultView" class="panel result hidden"><span class="eyebrow">QUIZ COMPLETED</span><h2>অনুশীলন সম্পন্ন!</h2><strong id="score" class="score"></strong><p id="resultMsg" class="muted"></p><div id="review"></div><button id="home" class="btn primary full">ড্যাশবোর্ডে ফিরে যাও</button></section>
-</main><footer>© <span id="year"></span> Studyplus · Learn at your own pace.</footer></div>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,sendPasswordResetEmail,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,collection,addDoc,query,where,getDocs,orderBy,limit,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-const config={apiKey:"AIzaSyDkIfA6OTyao6mpZEkrag7iqzJ3UHoqNQA",authDomain:"studyplus-lynx.firebaseapp.com",projectId:"studyplus-lynx",storageBucket:"studyplus-lynx.firebasestorage.app",messagingSenderId:"633587169472",appId:"1:633587169472:web:4a6ae745bb243b8556d525",measurementId:"G-HJCE7JH144"};
-const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
-const viewIds=["authView","profileView","dashView","quizView","resultView"];function show(id){viewIds.forEach(x=>$(x).classList.toggle("hidden",x!==id));}
-$("year").textContent=new Date().getFullYear();let mode="login",user=null,profile=null,qs=[],qi=0,answers=[];
-const sample=[{q:"উদ্ভিদ কোষে সালোকসংশ্লেষণ কোথায় হয়?",o:["মাইটোকন্ড্রিয়া","ক্লোরোপ্লাস্ট","রাইবোসোম","গলজি বডি"],a:1,e:"ক্লোরোপ্লাস্টে ক্লোরোফিল থাকে; এখানে সালোকসংশ্লেষণ ঘটে।"},{q:"কোষের শক্তি উৎপাদনের সঙ্গে কোন অঙ্গাণু যুক্ত?",o:["মাইটোকন্ড্রিয়া","লাইসোসোম","কেন্দ্রিকা","ভ্যাকুওল"],a:0,e:"মাইটোকন্ড্রিয়া ATP উৎপাদনে ভূমিকা রাখে।"},{q:"DNA-এর পূর্ণরূপ কী?",o:["ডিঅক্সিরাইবোনিউক্লিক অ্যাসিড","রাইবোনিউক্লিক অ্যাসিড","অ্যামিনো অ্যাসিড","অ্যাডেনোসিন ডাইফসফেট"],a:0,e:"DNA-এর পূর্ণরূপ Deoxyribonucleic acid।"},{q:"কোষের নিয়ন্ত্রণকেন্দ্র বলা হয় কাকে?",o:["কোষপ্রাচীর","সাইটোপ্লাজম","নিউক্লিয়াস","রাইবোসোম"],a:2,e:"নিউক্লিয়াস কোষের কার্যক্রম নিয়ন্ত্রণ করে।"},{q:"প্রোটিন সংশ্লেষণের স্থান কোনটি?",o:["রাইবোসোম","লাইসোসোম","সেন্ট্রিওল","ভ্যাকুওল"],a:0,e:"রাইবোসোমে প্রোটিন সংশ্লেষণ হয়।"}];
-const say=(id,t)=>$(id).textContent=t||"";function err(e){return({"auth/invalid-credential":"ইমেইল বা পাসওয়ার্ড সঠিক নয়।","auth/unauthorized-domain":"Firebase-এ এই domain অনুমোদন করো।","auth/email-already-in-use":"এই ইমেইলে অ্যাকাউন্ট আছে।","auth/weak-password":"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।"})[e.code]||e.message||"সমস্যা হয়েছে।";}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));$("nameField").classList.toggle("hidden",mode!=="signup");$("authSubmit").textContent=mode==="signup"?"অ্যাকাউন্ট তৈরি করো":"লগইন করো";});
-$("authForm").onsubmit=async e=>{e.preventDefault();try{if(mode==="signup"){let c=await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);let n=$("authName").value.trim();if(n)await updateProfile(c.user,{displayName:n});}else await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);}catch(x){say("authMsg",err(x));}};
-$("google").onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){say("authMsg",err(e));}};
-$("reset").onclick=async()=>{if(!$("email").value.trim())return say("authMsg","আগে ইমেইল লিখো।");try{await sendPasswordResetEmail(auth,$("email").value.trim());say("authMsg","রিসেট ইমেইল পাঠানো হয়েছে।");}catch(e){say("authMsg",err(e));}};
-$("logout").onclick=()=>signOut(auth);
-onAuthStateChanged(auth,async u=>{user=u;$("logout").classList.toggle("hidden",!u);$("userEmail").textContent=u?.email||"";if(!u){show("authView");return;}try{let s=await getDoc(doc(db,"users",u.uid));if(s.exists()){profile=s.data();dashboard();}else{$("pName").value=u.displayName||"";show("profileView");}}catch(e){say("profileMsg",err(e));show("profileView");}});
-$("profileForm").onsubmit=async e=>{e.preventDefault();try{profile={name:$("pName").value.trim(),board:$("pBoard").value,grade:$("pGrade").value,group:$("pGroup").value,institution:$("pInstitution").value.trim(),updatedAt:serverTimestamp()};await setDoc(doc(db,"users",user.uid),profile,{merge:true});dashboard();}catch(e){say("profileMsg",err(e));}};
-async function dashboard(){show("dashView");$("welcomeName").textContent=profile?.name||user.displayName||"শিক্ষার্থী";$("gradeText").textContent=profile?.grade||"—";$("boardText").textContent=profile?.board||"বোর্ড নির্ধারিত নয়";try{let s=await getDocs(query(collection(db,"quizResults"),where("uid","==",user.uid),orderBy("createdAt","desc"),limit(20)));$("quizCount").textContent=s.size;$("lastScore").textContent=s.empty?"—":`${s.docs[0].data().score}/${s.docs[0].data().total}`;}catch{$("quizCount").textContent="—";}}
-$("editProfile").onclick=()=>{for(let [id,key] of [["pName","name"],["pBoard","board"],["pGrade","grade"],["pGroup","group"],["pInstitution","institution"]])$(id).value=profile?.[key]||"";show("profileView");};
-$("startQuiz").onclick=async()=>{try{const s=await getDocs(query(collection(db,"questions"),where("published","==",true),limit(20)));qs=s.docs.map(d=>d.data()).filter(q=>q.question&&Array.isArray(q.options)&&Number.isInteger(q.answer));}catch{qs=[];}if(qs.length<1)qs=[...sample];qs=qs.slice(0,20);qi=0;answers=[];show("quizView");renderQ();};
-function renderQ(){let q=qs[qi];$("progressText").textContent=`প্রশ্ন ${qi+1}/${qs.length}`;$("barFill").style.width=`${(qi+1)/qs.length*100}%`;$("question").textContent=q.question||q.q;$("options").innerHTML="";say("feedback","");$("next").disabled=true;$("next").textContent=qi===qs.length-1?"ফলাফল দেখো":"পরবর্তী প্রশ্ন";(q.options||q.o).forEach((v,i)=>{let b=document.createElement("button");b.className="option";let l=document.createElement("span");l.className="letter";l.textContent="ABCD"[i]||i+1;let t=document.createElement("span");t.textContent=v;b.append(l,t);b.onclick=()=>choose(i);$("options").append(b);});}
-function choose(i){if(answers[qi]!==undefined)return;answers[qi]=i;let q=qs[qi],a=q.answer??q.a;[...$("options").children].forEach((b,j)=>{b.disabled=true;if(j===a)b.classList.add("correct");if(j===i&&i!==a)b.classList.add("wrong");});say("feedback",i===a?"সঠিক! ":"সঠিক উত্তর: "+(q.options||q.o)[a]+". "+(q.explanation||q.e||""));$("next").disabled=false;}
-$("next").onclick=async()=>{if(answers[qi]===undefined)return;if(qi<qs.length-1){qi++;renderQ();return;}let score=answers.reduce((n,a,i)=>n+(a===(qs[i].answer??qs[i].a)?1:0),0);$("score").textContent=`${score}/${qs.length}`;$("resultMsg").textContent=`তোমার স্কোর ${Math.round(score/qs.length*100)}%।`;let review=$("review");review.innerHTML="";qs.forEach((q,i)=>{let d=document.createElement("p");d.textContent=`${i+1}. ${q.question||q.q} — সঠিক উত্তর: ${(q.options||q.o)[q.answer??q.a]}`;review.append(d);});show("resultView");try{await addDoc(collection(db,"quizResults"),{uid:user.uid,score,total:qs.length,answers,createdAt:serverTimestamp()});}catch(e){$("resultMsg").textContent+=" ফলাফল সংরক্ষণ হয়নি।";}};
-$("back").onclick=dashboard;$("home").onclick=dashboard;
-</script></body></html>
+<body>
+
+  <!-- Top Announcement Banner -->
+  <div id="topAnnouncementBanner" class="top-banner" role="region" aria-label="Announcement">
+    <span class="banner-badge" id="bannerPriorityBadge">Notice</span>
+    <span id="bannerText"></span>
+  </div>
+
+  <!-- Primary Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand" onclick="switchView('home')">
+        <div class="brand-mark">S+</div>
+        <span id="navBrandName">Studyplus</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <button class="nav-link active" data-nav="home" onclick="switchView('home')">Home</button>
+        <button class="nav-link" data-nav="subjects" onclick="switchView('subjects')">Subjects & Syllabus</button>
+        <button class="nav-link" data-nav="practice" onclick="switchView('practice')">MCQ Practice</button>
+        <button class="nav-link" data-nav="dashboard" onclick="switchView('dashboard')" id="navDashboardBtn" style="display:none;">Dashboard</button>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="authGuestActions" style="display:flex; gap:8px;">
+          <button class="btn btn-secondary btn-sm" onclick="openAuthModal('login')">Log in</button>
+          <button class="btn btn-primary btn-sm" onclick="openAuthModal('register')">Get Started</button>
+        </div>
+        <div id="authUserActions" style="display:none; align-items:center; gap:8px;">
+          <button class="btn btn-secondary btn-sm" onclick="switchView('dashboard')" id="navProfileChip">Student</button>
+          <button class="btn btn-ghost btn-sm" onclick="handleLogout()">Sign out</button>
+        </div>
+        <button class="mobile-menu-btn" aria-label="Toggle Menu" onclick="toggleMobileDrawer()">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <button class="nav-link" style="text-align:left;" onclick="switchView('home'); toggleMobileDrawer()">Home</button>
+      <button class="nav-link" style="text-align:left;" onclick="switchView('subjects'); toggleMobileDrawer()">Subjects & Syllabus</button>
+      <button class="nav-link" style="text-align:left;" onclick="switchView('practice'); toggleMobileDrawer()">MCQ Practice</button>
+      <button class="nav-link" style="text-align:left; display:none;" id="mobileDashboardBtn" onclick="switchView('dashboard'); toggleMobileDrawer()">Student Dashboard</button>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: HOMEPAGE (DYNAMIC CMS SECTIONS) ==================== -->
+  <main id="view-home" class="view-panel active">
+    <div id="dynamicSectionsContainer">
+      <!-- Sections are dynamically ordered and rendered from Firestore siteContent/main -->
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 2: SUBJECTS, CHAPTERS & TOPICS ==================== -->
+  <main id="view-subjects" class="view-panel">
+    <section class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Structured Curriculum</span>
+          <h1 class="section-title">Subjects, Chapters & Topics</h1>
+          <p class="section-desc">Explore class-wise academic syllabi and launch targeted chapter or topic MCQ sessions directly.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="form-group" style="margin:0;">
+            <label class="form-label" for="subViewClassFilter">Filter by Class</label>
+            <select id="subViewClassFilter" class="form-select" onchange="renderSubjectsExplorer()">
+              <option value="ALL">All Classes (Class 7 – HSC)</option>
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10">Class 10</option>
+              <option value="Class 11">Class 11</option>
+              <option value="Class 12">Class 12</option>
+              <option value="HSC">HSC</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label" for="subViewGroupFilter">Academic Group</label>
+            <select id="subViewGroupFilter" class="form-select" onchange="renderSubjectsExplorer()">
+              <option value="ALL">All Groups</option>
+              <option value="Science">Science</option>
+              <option value="Business Studies">Business Studies</option>
+              <option value="Humanities">Humanities</option>
+              <option value="General">General / Common</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label" for="subViewSearch">Search Subject or Chapter</label>
+            <input id="subViewSearch" type="search" class="form-input" placeholder="e.g. Physics, Vector, Accounting..." oninput="renderSubjectsExplorer()" />
+          </div>
+        </div>
+
+        <div id="subjectsExplorerGrid" class="grid-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 3: MCQ PRACTICE & EXAM ENGINE ==================== -->
+  <main id="view-practice" class="view-panel">
+    <section class="section-block">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-eyebrow">Assessment Engine</span>
+            <h1 class="section-title">MCQ Practice & Exam Simulator</h1>
+            <p class="section-desc">Configure class, subject, chapter, topic, difficulty, and timer settings to start practicing.</p>
+          </div>
+          <div id="activeQuizHeaderControls" style="display:none; gap:10px; align-items:center;">
+            <span class="badge badge-accent" id="quizTimerBadge" style="font-size:14px; padding:6px 12px;">Time: --:--</span>
+            <button class="btn btn-danger btn-sm" onclick="abortQuiz()">Exit Quiz</button>
+          </div>
+        </div>
+
+        <!-- Quiz Setup Panel -->
+        <div id="quizSetupPanel">
+          <div class="filter-bar">
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="qClassSelect">Class</label>
+              <select id="qClassSelect" class="form-select" onchange="handlePracticeFilterChange()">
+                <option value="ALL">All Classes</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+                <option value="Class 11">Class 11</option>
+                <option value="Class 12">Class 12</option>
+                <option value="HSC">HSC</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="qSubjectSelect">Subject</label>
+              <select id="qSubjectSelect" class="form-select" onchange="populatePracticeChapters()">
+                <option value="ALL">All Subjects</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="qChapterSelect">Chapter</label>
+              <select id="qChapterSelect" class="form-select" onchange="populatePracticeTopics()">
+                <option value="ALL">All Chapters</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="qTopicSelect">Topic</label>
+              <select id="qTopicSelect" class="form-select">
+                <option value="ALL">All Topics</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="qDifficultySelect">Difficulty</label>
+              <select id="qDifficultySelect" class="form-select">
+                <option value="ALL">All Levels</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="qTimerSelect">Quiz Timer</label>
+              <select id="qTimerSelect" class="form-select">
+                <option value="0">Untimed Practice</option>
+                <option value="5">5 Minutes</option>
+                <option value="10" selected>10 Minutes</option>
+                <option value="20">20 Minutes</option>
+                <option value="30">30 Minutes</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="qModeSelect">Question Order</label>
+              <select id="qModeSelect" class="form-select">
+                <option value="standard">Sequential Order</option>
+                <option value="random">Random Question Mode</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="qLimitSelect">Question Count</label>
+              <select id="qLimitSelect" class="form-select">
+                <option value="5">5 Questions</option>
+                <option value="10" selected>10 Questions</option>
+                <option value="20">20 Questions</option>
+                <option value="50">50 Questions</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:24px;">
+            <span class="card-meta" id="matchingQuestionCountText">Loading question bank...</span>
+            <button class="btn btn-primary btn-lg" onclick="startQuizSession()" id="startQuizBtn">Start MCQ Session</button>
+          </div>
+
+          <div id="practiceEmptyNotice"></div>
+        </div>
+
+        <!-- Active Quiz Runner -->
+        <div id="activeQuizRunner" style="display:none;">
+          <div class="quiz-workspace">
+            <div class="question-box">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:14px;">
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <span class="badge badge-accent" id="qCurrentCounter">Question 1 of 10</span>
+                  <span class="badge" id="qSubjectBadge">Subject</span>
+                  <span class="badge" id="qDifficultyBadge">Medium</span>
+                </div>
+                <span class="card-meta" id="qSourceMeta"></span>
+              </div>
+
+              <h2 id="qPromptText" style="font-size:18px; font-weight:600; line-height:1.5; color:var(--text-primary);"></h2>
+
+              <div id="qOptionsContainer" class="option-list"></div>
+
+              <div id="qInstantFeedback" class="explanation-box" style="display:none;"></div>
+
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-top:24px; padding-top:16px; border-top:1px solid var(--border-light);">
+                <button class="btn btn-secondary" id="prevQBtn" onclick="navigateQuestion(-1)">Previous</button>
+                <div style="display:flex; gap:10px;">
+                  <button class="btn btn-secondary" id="checkAnsBtn" onclick="revealCurrentAnswer()">Check Answer</button>
+                  <button class="btn btn-primary" id="nextQBtn" onclick="navigateQuestion(1)">Next Question</button>
+                  <button class="btn btn-primary" id="submitQuizBtn" onclick="finishQuizSession()" style="display:none;">Submit Quiz</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question Navigator Sidebar -->
+            <aside class="card" style="padding:18px;">
+              <div>
+                <div style="font-weight:600; font-size:14px;">Question Navigator</div>
+                <div class="card-meta" id="answeredCountLabel">0 answered</div>
+              </div>
+              <div id="questionNavigatorGrid" class="q-nav-grid"></div>
+              <button class="btn btn-primary btn-sm" style="width:100%; margin-top:8px;" onclick="finishQuizSession()">Finish & View Result</button>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Quiz Result & Detailed Answer Review -->
+        <div id="quizResultPanel" style="display:none;">
+          <div class="card" style="margin-bottom:24px; padding:26px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;">
+              <div>
+                <span class="badge badge-success" style="margin-bottom:8px;">Assessment Completed</span>
+                <h2 class="section-title" id="resultScoreHeading">You scored 0 / 0 (0%)</h2>
+                <p class="card-meta" id="resultMetaSummary"></p>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button class="btn btn-secondary" onclick="resetQuizUI()">Practice Again</button>
+                <button class="btn btn-primary" onclick="switchView('dashboard')">View Dashboard</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="font-size:18px; font-weight:700; margin-bottom:14px;">Detailed Answer Review</h3>
+          <div id="detailedReviewList" style="display:flex; flex-direction:column; gap:14px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 4: STUDENT DASHBOARD ==================== -->
+  <main id="view-dashboard" class="view-panel">
+    <section class="section-block">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-eyebrow">Student Workspace</span>
+            <h1 class="section-title" id="dashWelcomeTitle">Welcome back</h1>
+            <p class="section-desc" id="dashProfileSubtitle">Track your quiz performance, syllabus progress, and recent attempts.</p>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-secondary" onclick="openOnboardingModal(true)">Edit Profile</button>
+            <button class="btn btn-primary" onclick="switchView('practice')">Start New Quiz</button>
+          </div>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="grid-4" style="margin-bottom:28px;">
+          <div class="card">
+            <span class="stat-mini-label">Completed Quizzes</span>
+            <div class="stat-mini-val" id="dashTotalQuizzes">0</div>
+            <span class="card-meta">Saved to your profile</span>
+          </div>
+          <div class="card">
+            <span class="stat-mini-label">Average Score</span>
+            <div class="stat-mini-val" id="dashAvgScore">0%</div>
+            <span class="card-meta">Across all attempts</span>
+          </div>
+          <div class="card">
+            <span class="stat-mini-label">Academic Class & Group</span>
+            <div class="stat-mini-val" style="font-size:17px;" id="dashClassGroup">—</div>
+            <span class="card-meta" id="dashBoardLabel">Board not set</span>
+          </div>
+          <div class="card">
+            <span class="stat-mini-label">Questions Solved</span>
+            <div class="stat-mini-val" id="dashQuestionsSolved">0</div>
+            <span class="card-meta">Total MCQs attempted</span>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:28px;">
+          <!-- Recommended Learning Sections -->
+          <div class="card">
+            <div>
+              <h3 class="card-title">Recommended for Your Class</h3>
+              <p class="card-meta">Subjects matched to your enrolled class and group</p>
+            </div>
+            <div id="dashRecommendedSubjects" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+
+          <!-- Learning Progress & Recent Activity -->
+          <div class="card">
+            <div>
+              <h3 class="card-title">Recent Learning Activity</h3>
+              <p class="card-meta">Your latest quiz sessions and milestones</p>
+            </div>
+            <div id="dashRecentActivity" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+        </div>
+
+        <!-- Quiz History Table -->
+        <h3 style="font-size:18px; font-weight:700; margin-bottom:12px;">Quiz Attempt History</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Subject / Scope</th>
+                <th>Class</th>
+                <th>Score</th>
+                <th>Accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="dashHistoryTableBody">
+              <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No quiz attempts recorded yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="siteFooter">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:10px;">
+            <div class="brand-mark">S+</div>
+            <span id="footerBrandName">Studyplus</span>
+          </div>
+          <p id="footerDescription" style="max-width:420px; color:var(--text-secondary);">
+            Structured academic preparation, board-standard MCQ banks, and chapter-wise practice for Class 7–12 and HSC learners.
+          </p>
+        </div>
+        <div>
+          <div style="font-weight:600; color:var(--text-primary); margin-bottom:10px;">Platform</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <a href="#home" onclick="switchView('home'); return false;">Homepage</a>
+            <a href="#subjects" onclick="switchView('subjects'); return false;">Subjects & Chapters</a>
+            <a href="#practice" onclick="switchView('practice'); return false;">MCQ Practice</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-weight:600; color:var(--text-primary); margin-bottom:10px;">Academic Levels</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <span>Secondary (Class 7 – 10)</span>
+            <span>Higher Secondary (Class 11 – 12 & HSC)</span>
+            <span>Science, Business & Humanities</span>
+          </div>
+        </div>
+      </div>
+      <div style="padding-top:20px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:13px; color:var(--text-muted);">
+        <span id="footerCopyright">© 2026 Studyplus Education Platform. All rights reserved.</span>
+        <span id="footerTagline">Built for focused academic excellence.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== AUTHENTICATION MODAL ==================== -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2 id="authModalTitle" style="font-size:20px; font-weight:700;">Sign in to Studyplus</h2>
+        <button class="btn btn-ghost btn-sm" onclick="closeAuthModal()" aria-label="Close">✕</button>
+      </div>
+
+      <div id="authAlert" class="alert"></div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" for="authEmail">Email Address</label>
+          <input id="authEmail" type="email" class="form-input" required placeholder="student@example.com" />
+        </div>
+        <div class="form-group" id="authPasswordGroup">
+          <label class="form-label" for="authPassword">Password</label>
+          <input id="authPassword" type="password" class="form-input" minlength="6" placeholder="Minimum 6 characters" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="authSubmitBtn">Sign In</button>
+      </form>
+
+      <div id="googleAuthDivider" style="margin:14px 0; text-align:center; font-size:12px; color:var(--text-muted);">OR</div>
+
+      <button type="button" id="googleSignInBtn" class="btn btn-secondary" style="width:100%;" onclick="handleGoogleSignIn()">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+        Continue with Google
+      </button>
+
+      <div style="margin-top:16px; display:flex; flex-direction:column; gap:8px; font-size:13px; text-align:center; color:var(--text-secondary);">
+        <button type="button" class="btn btn-ghost btn-sm" id="toggleAuthModeBtn" onclick="toggleAuthMode()">Don't have an account? Register</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="forgotPassBtn" onclick="setAuthMode('reset')">Forgot password?</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STUDENT ONBOARDING / PROFILE MODAL ==================== -->
+  <div id="onboardingModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h2 id="onboardingTitle" style="font-size:20px; font-weight:700;">Complete Your Student Profile</h2>
+        <button class="btn btn-ghost btn-sm" id="closeOnboardingBtn" onclick="closeOnboardingModal()" style="display:none;">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">
+        Tell us your academic class and group so we can personalize your subjects and MCQ recommendations.
+      </p>
+
+      <div id="onboardingAlert" class="alert"></div>
+
+      <form id="onboardingForm" onsubmit="handleOnboardingSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" for="obFullName">Full Name *</label>
+          <input id="obFullName" type="text" class="form-input" required placeholder="e.g. Tahmid Hasan" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="obBoard">Education Board *</label>
+          <select id="obBoard" class="form-select" required>
+            <option value="">Select Education Board</option>
+            <option value="Dhaka">Dhaka Board</option>
+            <option value="Chattogram">Chattogram Board</option>
+            <option value="Rajshahi">Rajshahi Board</option>
+            <option value="Cumilla">Cumilla Board</option>
+            <option value="Jashore">Jashore Board</option>
+            <option value="Sylhet">Sylhet Board</option>
+            <option value="Barishal">Barishal Board</option>
+            <option value="Dinajpur">Dinajpur Board</option>
+            <option value="Mymensingh">Mymensingh Board</option>
+            <option value="Madrasah">Bangladesh Madrasah Education Board</option>
+            <option value="Technical">Bangladesh Technical Education Board</option>
+            <option value="Cambridge / Edexcel">English Medium (Cambridge / Edexcel)</option>
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="obClass">Class *</label>
+            <select id="obClass" class="form-select" required>
+              <option value="">Select Class</option>
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10">Class 10</option>
+              <option value="Class 11">Class 11</option>
+              <option value="Class 12">Class 12</option>
+              <option value="HSC">HSC</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="obGroup">Academic Group *</label>
+            <select id="obGroup" class="form-select" required>
+              <option value="">Select Group</option>
+              <option value="Science">Science</option>
+              <option value="Business Studies">Business Studies</option>
+              <option value="Humanities">Humanities</option>
+              <option value="General">General (Class 7–8)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="obInstitution">Institution Name (Optional)</label>
+          <input id="obInstitution" type="text" class="form-input" placeholder="School or College name" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="obSaveBtn">Save Student Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Firebase Modular SDK (v10.12.2) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup,
+      sendPasswordResetEmail,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      addDoc,
+      collection,
+      query,
+      where,
+      orderBy,
+      limit,
+      getDocs,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDkIfA6OTyao6mpZEkrag7iqzJ3UHoqNQA",
+      authDomain: "studyplus-lynx.firebaseapp.com",
+      projectId: "studyplus-lynx",
+      storageBucket: "studyplus-lynx.firebasestorage.app",
+      messagingSenderId: "633587169472",
+      appId: "1:633587169472:web:4a6ae745bb243b8556d525",
+      measurementId: "G-HJCE7JH144"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    // Application State
+    const state = {
+      user: null,
+      profile: null,
+      siteContent: null,
+      subjects: [],
+      chapters: [],
+      courses: [],
+      questions: [],
+      announcements: [],
+      faqs: [],
+      quizHistory: [],
+      authMode: 'login',
+      activeQuiz: null
+    };
+
+    // Default Fallback CMS Content (used until Admin saves siteContent/main)
+    const DEFAULT_SITE_CONTENT = {
+      brandName: "Studyplus",
+      accentColor: "#1D4ED8",
+      hero: {
+        eyebrow: "Class 7–12 & HSC Academic Platform",
+        heading: "Structured MCQ Practice & Syllabus Mastery for Modern Students",
+        subtitle: "Prepare chapter-by-chapter with verified board questions, instant explanations, timed mock exams, and personal accuracy tracking.",
+        primaryBtnLabel: "Start MCQ Practice",
+        primaryBtnAction: "practice",
+        secondaryBtnLabel: "Browse Subjects",
+        secondaryBtnAction: "subjects"
+      },
+      footer: {
+        description: "Structured academic preparation, board-standard MCQ banks, and chapter-wise practice for Class 7–12 and HSC learners.",
+        copyright: "© 2026 Studyplus Education Platform. All rights reserved.",
+        tagline: "Built for focused academic excellence."
+      },
+      sections: [
+        { id: "hero", label: "Hero / Welcome", visible: true, order: 1, title: "", description: "" },
+        { id: "announcements", label: "Announcements", visible: true, order: 2, title: "Academic Notices & Updates", description: "Latest exam schedules, syllabus updates, and platform notices." },
+        { id: "classWise", label: "Class-Wise Learning", visible: true, order: 3, title: "Explore by Academic Class", description: "Select your class to filter subjects, chapters, and board-aligned MCQs." },
+        { id: "subjects", label: "Subjects", visible: true, order: 4, title: "Core & Group Subjects", description: "Organized curriculum across Science, Business Studies, and Humanities." },
+        { id: "featuredCourses", label: "Featured Courses", visible: true, order: 5, title: "Featured Study Tracks", description: "Structured revision tracks designed for term and board examinations." },
+        { id: "mcqPractice", label: "MCQ Practice Callout", visible: true, order: 6, title: "Custom Timed MCQ Simulator", description: "Configure difficulty, topic, and countdown timer to test exam readiness." },
+        { id: "recentQuizzes", label: "Recent Quizzes", visible: true, order: 7, title: "Your Recent Quiz Attempts", description: "Review your latest scores and accuracy trends." },
+        { id: "popularResources", label: "Popular Resources", visible: true, order: 8, title: "Essential Study Resources", description: "Quick access to topic-wise question banks and board question archives." },
+        { id: "studyTips", label: "Study Tips", visible: true, order: 9, title: "Evidence-Based Study Strategies", description: "Practical methods to improve retention and exam time management." },
+        { id: "faq", label: "FAQ", visible: true, order: 10, title: "Frequently Asked Questions", description: "Answers to common questions about Studyplus courses and MCQ practice." }
+      ],
+      studyTips: [
+        { title: "Active Recall Over Passive Reading", body: "Attempt 15–20 chapter MCQs immediately after finishing a concept before checking your notes." },
+        { title: "Timed Condition Simulation", body: "Use the 10-minute or 20-minute countdown mode to build speed and reduce exam anxiety." },
+        { title: "Review Every Explanation", body: "Read the solution breakdown for both guessed and incorrect questions to close conceptual gaps." }
+      ],
+      popularResources: [
+        { title: "Board Standard MCQ Archive", tag: "Verified Sources", desc: "Practice authentic questions tagged with official board and examination years." },
+        { title: "Chapter-Wise Quick Drills", tag: "Topic Mastery", desc: "Focused 10-question sets organized cleanly by subject, chapter, and subtopic." },
+        { title: "Difficulty-Graded Sets", tag: "Easy to Hard", desc: "Progress systematically from foundational definitions to analytical problem-solving." }
+      ]
+    };
+
+    // Utility: Escape HTML to prevent XSS
+    function esc(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    // Navigation & View Routing
+    window.switchView = function(viewName) {
+      if (viewName === "dashboard" && !state.user) {
+        openAuthModal("login");
+        return;
+      }
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-link").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === viewName);
+      });
+
+      if (viewName === "subjects") renderSubjectsExplorer();
+      if (viewName === "practice") populatePracticeFilters();
+      if (viewName === "dashboard") renderStudentDashboard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.toggleMobileDrawer = function() {
+      document.getElementById("mobileDrawer").classList.toggle("open");
+    };
+
+    // ==================== AUTHENTICATION ====================
+    window.openAuthModal = function(mode = "login") {
+      setAuthMode(mode);
+      document.getElementById("authModal").classList.add("open");
+    };
+
+    window.closeAuthModal = function() {
+      document.getElementById("authModal").classList.remove("open");
+      hideAlert("authAlert");
+    };
+
+    window.setAuthMode = function(mode) {
+      state.authMode = mode;
+      hideAlert("authAlert");
+      const title = document.getElementById("authModalTitle");
+      const submitBtn = document.getElementById("authSubmitBtn");
+      const passGroup = document.getElementById("authPasswordGroup");
+      const passInput = document.getElementById("authPassword");
+      const toggleBtn = document.getElementById("toggleAuthModeBtn");
+      const forgotBtn = document.getElementById("forgotPassBtn");
+
+      if (mode === "login") {
+        title.textContent = "Sign in to Studyplus";
+        submitBtn.textContent = "Sign In";
+        passGroup.style.display = "flex";
+        passInput.required = true;
+        toggleBtn.textContent = "Don't have an account? Register";
+        forgotBtn.style.display = "inline-block";
+      } else if (mode === "register") {
+        title.textContent = "Create your Studyplus account";
+        submitBtn.textContent = "Create Account";
+        passGroup.style.display = "flex";
+        passInput.required = true;
+        toggleBtn.textContent = "Already have an account? Sign in";
+        forgotBtn.style.display = "none";
+      } else if (mode === "reset") {
+        title.textContent = "Reset your password";
+        submitBtn.textContent = "Send Reset Link";
+        passGroup.style.display = "none";
+        passInput.required = false;
+        toggleBtn.textContent = "Back to Sign In";
+        forgotBtn.style.display = "none";
+      }
+    };
+
+    window.toggleAuthMode = function() {
+      setAuthMode(state.authMode === "login" ? "register" : "login");
+    };
+
+    function showAlert(id, msg, type = "error") {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = `alert visible alert-${type}`;
+    }
+
+    function hideAlert(id) {
+      const el = document.getElementById(id);
+      el.className = "alert";
+      el.textContent = "";
+    }
+
+    window.handleAuthSubmit = async function(e) {
+      e.preventDefault();
+      hideAlert("authAlert");
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const btn = document.getElementById("authSubmitBtn");
+      btn.disabled = true;
+
+      try {
+        if (state.authMode === "login") {
+          await signInWithEmailAndPassword(auth, email, password);
+          closeAuthModal();
+          showToast("Signed in successfully.");
+        } else if (state.authMode === "register") {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          await setDoc(doc(db, "users", cred.user.uid), {
+            uid: cred.user.uid,
+            email: cred.user.email,
+            fullName: "",
+            board: "",
+            studentClass: "",
+            group: "",
+            institution: "",
+            onboardingCompleted: false,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          closeAuthModal();
+          showToast("Account created! Complete your profile.");
+        } else if (state.authMode === "reset") {
+          await sendPasswordResetEmail(auth, email);
+          showAlert("authAlert", "Password reset email sent. Check your inbox.", "success");
+        }
+      } catch (err) {
+        showAlert("authAlert", formatFirebaseError(err));
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.handleGoogleSignIn = async function() {
+      hideAlert("authAlert");
+      try {
+        const res = await signInWithPopup(auth, googleProvider);
+        const userRef = doc(db, "users", res.user.uid);
+        const snap = await getDoc(userRef);
+        if (!snap.exists()) {
+          await setDoc(userRef, {
+            uid: res.user.uid,
+            email: res.user.email,
+            fullName: res.user.displayName || "",
+            board: "",
+            studentClass: "",
+            group: "",
+            institution: "",
+            onboardingCompleted: false,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        }
+        closeAuthModal();
+        showToast("Signed in with Google.");
+      } catch (err) {
+        showAlert("authAlert", formatFirebaseError(err));
+      }
+    };
+
+    window.handleLogout = async function() {
+      await signOut(auth);
+      state.user = null;
+      state.profile = null;
+      state.quizHistory = [];
+      updateAuthUI();
+      switchView("home");
+      showToast("Signed out.");
+    };
+
+    function formatFirebaseError(err) {
+      const code = err?.code || "";
+      if (code.includes("invalid-credential") || code.includes("wrong-password") || code.includes("user-not-found")) {
+        return "Invalid email or password. Please check your credentials.";
+      }
+      if (code.includes("email-already-in-use")) {
+        return "An account with this email already exists.";
+      }
+      if (code.includes("weak-password")) {
+        return "Password should be at least 6 characters long.";
+      }
+      if (code.includes("popup-closed-by-user")) {
+        return "Google sign-in popup was closed before completion.";
+      }
+      return err.message || "Authentication error occurred.";
+    }
+
+    // ==================== STUDENT ONBOARDING ====================
+    window.openOnboardingModal = function(allowClose = false) {
+      const modal = document.getElementById("onboardingModal");
+      document.getElementById("closeOnboardingBtn").style.display = allowClose ? "inline-flex" : "none";
+      if (state.profile) {
+        document.getElementById("obFullName").value = state.profile.fullName || state.user?.displayName || "";
+        document.getElementById("obBoard").value = state.profile.board || "";
+        document.getElementById("obClass").value = state.profile.studentClass || "";
+        document.getElementById("obGroup").value = state.profile.group || "";
+        document.getElementById("obInstitution").value = state.profile.institution || "";
+      }
+      modal.classList.add("open");
+    };
+
+    window.closeOnboardingModal = function() {
+      document.getElementById("onboardingModal").classList.remove("open");
+      hideAlert("onboardingAlert");
+    };
+
+    window.handleOnboardingSubmit = async function(e) {
+      e.preventDefault();
+      if (!state.user) return;
+      hideAlert("onboardingAlert");
+      const btn = document.getElementById("obSaveBtn");
+      btn.disabled = true;
+
+      const payload = {
+        uid: state.user.uid,
+        email: state.user.email,
+        fullName: document.getElementById("obFullName").value.trim(),
+        board: document.getElementById("obBoard").value,
+        studentClass: document.getElementById("obClass").value,
+        group: document.getElementById("obGroup").value,
+        institution: document.getElementById("obInstitution").value.trim(),
+        onboardingCompleted: true,
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        await setDoc(doc(db, "users", state.user.uid), payload, { merge: true });
+        state.profile = { ...state.profile, ...payload };
+        closeOnboardingModal();
+        updateAuthUI();
+        renderHomeSections();
+        renderStudentDashboard();
+        showToast("Student profile updated.");
+      } catch (err) {
+        showAlert("onboardingAlert", "Could not save profile: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    // Auth State Observer
+    onAuthStateChanged(auth, async (user) => {
+      state.user = user;
+      if (user) {
+        try {
+          const userSnap = await getDoc(doc(db, "users", user.uid));
+          if (userSnap.exists()) {
+            state.profile = userSnap.data();
+          } else {
+            state.profile = {
+              uid: user.uid,
+              email: user.email,
+              fullName: user.displayName || "",
+              onboardingCompleted: false
+            };
+          }
+          await loadStudentQuizHistory();
+          if (!state.profile.onboardingCompleted) {
+            openOnboardingModal(false);
+          }
+        } catch (err) {
+          console.error("Error loading user profile:", err);
+        }
+      } else {
+        state.profile = null;
+        state.quizHistory = [];
+      }
+      updateAuthUI();
+      renderHomeSections();
+    });
+
+    function updateAuthUI() {
+      const guestActions = document.getElementById("authGuestActions");
+      const userActions = document.getElementById("authUserActions");
+      const navDash = document.getElementById("navDashboardBtn");
+      const mobDash = document.getElementById("mobileDashboardBtn");
+      const profileChip = document.getElementById("navProfileChip");
+
+      if (state.user) {
+        guestActions.style.display = "none";
+        userActions.style.display = "flex";
+        navDash.style.display = "inline-block";
+        mobDash.style.display = "block";
+        const displayName = state.profile?.fullName || state.user.email.split("@")[0];
+        profileChip.textContent = displayName;
+      } else {
+        guestActions.style.display = "flex";
+        userActions.style.display = "none";
+        navDash.style.display = "none";
+        mobDash.style.display = "none";
+      }
+    }
+
+    // ==================== FIRESTORE DATA LOADING ====================
+    async function loadPlatformData() {
+      try {
+        // 1. Site Content / CMS Config
+        const siteSnap = await getDoc(doc(db, "siteContent", "main"));
+        if (siteSnap.exists()) {
+          const remote = siteSnap.data();
+          state.siteContent = {
+            ...DEFAULT_SITE_CONTENT,
+            ...remote,
+            hero: { ...DEFAULT_SITE_CONTENT.hero, ...(remote.hero || {}) },
+            footer: { ...DEFAULT_SITE_CONTENT.footer, ...(remote.footer || {}) },
+            sections: Array.isArray(remote.sections) && remote.sections.length
+              ? remote.sections
+              : DEFAULT_SITE_CONTENT.sections,
+            studyTips: Array.isArray(remote.studyTips) && remote.studyTips.length
+              ? remote.studyTips
+              : DEFAULT_SITE_CONTENT.studyTips,
+            popularResources: Array.isArray(remote.popularResources) && remote.popularResources.length
+              ? remote.popularResources
+              : DEFAULT_SITE_CONTENT.popularResources
+          };
+        } else {
+          state.siteContent = DEFAULT_SITE_CONTENT;
+        }
+
+        applyThemeAndChrome();
+
+        // 2. Load Collections in Parallel
+        const [subSnap, chapSnap, courseSnap, qSnap, annSnap, faqSnap] = await Promise.all([
+          getDocs(query(collection(db, "subjects"), where("visible", "==", true))),
+          getDocs(collection(db, "chapters")),
+          getDocs(query(collection(db, "courses"), where("visible", "==", true))),
+          getDocs(query(collection(db, "questions"), where("status", "==", "published"), limit(250))),
+          getDocs(query(collection(db, "announcements"), where("published", "==", true))),
+          getDocs(collection(db, "faq"))
+        ]);
+
+        state.subjects = subSnap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+        state.chapters = chapSnap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+        state.courses = courseSnap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+        state.questions = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+        state.announcements = annSnap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.priorityScore ?? 0) - (a.priorityScore ?? 0));
+
+        state.faqs = faqSnap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+        renderTopBanner();
+        renderHomeSections();
+        populatePracticeFilters();
+      } catch (err) {
+        console.error("Failed to load platform data:", err);
+        state.siteContent = DEFAULT_SITE_CONTENT;
+        applyThemeAndChrome();
+        renderHomeSections();
+      }
+    }
+
+    async function loadStudentQuizHistory() {
+      if (!state.user) return;
+      try {
+        const q = query(
+          collection(db, "quizResults"),
+          where("userId", "==", state.user.uid),
+          limit(50)
+        );
+        const snap = await getDocs(q);
+        state.quizHistory = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.completedAt?.seconds || 0) - (a.completedAt?.seconds || 0));
+      } catch (err) {
+        console.error("Could not load quiz history:", err);
+      }
+    }
+
+    function applyThemeAndChrome() {
+      const cfg = state.siteContent || DEFAULT_SITE_CONTENT;
+      if (cfg.accentColor) {
+        document.documentElement.style.setProperty("--accent", cfg.accentColor);
+      }
+      document.getElementById("navBrandName").textContent = cfg.brandName || "Studyplus";
+      document.getElementById("footerBrandName").textContent = cfg.brandName || "Studyplus";
+      document.getElementById("footerDescription").textContent = cfg.footer?.description || DEFAULT_SITE_CONTENT.footer.description;
+      document.getElementById("footerCopyright").textContent = cfg.footer?.copyright || DEFAULT_SITE_CONTENT.footer.copyright;
+      document.getElementById("footerTagline").textContent = cfg.footer?.tagline || DEFAULT_SITE_CONTENT.footer.tagline;
+    }
+
+    function renderTopBanner() {
+      const banner = document.getElementById("topAnnouncementBanner");
+      if (!state.announcements.length) {
+        banner.classList.remove("visible");
+        return;
+      }
+      const top = state.announcements[0];
+      document.getElementById("bannerPriorityBadge").textContent = top.priority || "Notice";
+      document.getElementById("bannerText").textContent = top.title + (top.message ? ` — ${top.message}` : "");
+      banner.classList.add("visible");
+    }
+
+    // ==================== DYNAMIC HOMEPAGE CMS RENDERER ====================
+    function renderHomeSections() {
+      const container = document.getElementById("dynamicSectionsContainer");
+      const cfg = state.siteContent || DEFAULT_SITE_CONTENT;
+      const orderedSections = [...cfg.sections]
+        .filter(s => s.visible !== false)
+        .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+      container.innerHTML = orderedSections.map(sec => renderSectionById(sec, cfg)).join("");
+    }
+
+    function renderSectionById(sec, cfg) {
+      switch (sec.id) {
+        case "hero": {
+          const h = cfg.hero || DEFAULT_SITE_CONTENT.hero;
+          return `
+            <section class="hero-section">
+              <div class="container hero-grid">
+                <div>
+                  <div class="hero-pill">${esc(h.eyebrow)}</div>
+                  <h1 class="hero-title">${esc(h.heading)}</h1>
+                  <p class="hero-subtitle">${esc(h.subtitle)}</p>
+                  <div class="hero-cta-group">
+                    <button class="btn btn-primary btn-lg" onclick="handleHeroAction('${esc(h.primaryBtnAction)}')">${esc(h.primaryBtnLabel)}</button>
+                    <button class="btn btn-secondary btn-lg" onclick="handleHeroAction('${esc(h.secondaryBtnAction)}')">${esc(h.secondaryBtnLabel)}</button>
+                  </div>
+                </div>
+                <div class="hero-preview-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-weight:600; font-size:14px;">Live Platform Overview</span>
+                    <span class="badge badge-success">Active Bank</span>
+                  </div>
+                  <div class="stat-mini-grid">
+                    <div class="stat-mini-box">
+                      <div class="stat-mini-label">Published MCQs</div>
+                      <div class="stat-mini-val">${state.questions.length}</div>
+                    </div>
+                    <div class="stat-mini-box">
+                      <div class="stat-mini-label">Subjects</div>
+                      <div class="stat-mini-val">${state.subjects.length}</div>
+                    </div>
+                    <div class="stat-mini-box">
+                      <div class="stat-mini-label">Chapters</div>
+                      <div class="stat-mini-val">${state.chapters.length}</div>
+                    </div>
+                    <div class="stat-mini-box">
+                      <div class="stat-mini-label">Academic Levels</div>
+                      <div class="stat-mini-val">Class 7–HSC</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        case "announcements": {
+          if (!state.announcements.length) return "";
+          return `
+            <section class="section-block">
+              <div class="container">
+                <div class="section-header">
+                  <span class="section-eyebrow">Notice Board</span>
+                  <h2 class="section-title">${esc(sec.title)}</h2>
+                  <p class="section-desc">${esc(sec.description)}</p>
+                </div>
+                <div class="grid-2">
+                  ${state.announcements.slice(0, 4).map(a => `
+                    <div class="card">
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <span class="badge ${a.priority === 'High' ? 'badge-danger' : 'badge-accent'}">${esc(a.priority || 'General')}</span>
+                        <span class="card-meta">${a.createdAt?.toDate ? a.createdAt.toDate().toLocaleDateString() : 'Active Notice'}</span>
+                      </div>
+                      <div>
+                        <h3 class="card-title" style="margin-bottom:4px;">${esc(a.title)}</h3>
+                        <p class="card-body">${esc(a.message)}</p>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        case "classWise": {
+          const classes = ["Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12", "HSC"];
+          return `
+            <section class="section-block">
+              <div class="container">
+                <div class="section-header">
+                  <span class="section-eyebrow">Class-Wise Navigation</span>
+                  <h2 class="section-title">${esc(sec.title)}</h2>
+                  <p class="section-desc">${esc(sec.description)}</p>
+                </div>
+                <div class="class-pill-bar">
+                  ${classes.map(cls => `
+                    <button class="class-pill" onclick="jumpToClassSubjects('${cls}')">${cls}</button>
+                  `).join("")}
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        case "subjects": {
+          const list = state.subjects.slice(0, 6);
+          return `
+            <section class="section-block">
+              <div class="container">
+                <div class="section-header section-header-row">
+                  <div>
+                    <span class="section-eyebrow">Curriculum</span>
+                    <h2 class="section-title">${esc(sec.title)}</h2>
+                    <p class="section-desc">${esc(sec.description)}</p>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" onclick="switchView('subjects')">View All Subjects</button>
+                </div>
+                ${list.length ? `
+                  <div class="grid-3">
+                    ${list.map(sub => {
+                      const chapCount = state.chapters.filter(c => c.subjectId === sub.id).length;
+                      return `
+                        <div class="card card-hover">
+                          <div>
+                            <div style="display:flex; gap:6px; margin-bottom:10px;">
+                              <span class="badge badge-accent">${esc(sub.studentClass || 'All Classes')}</span>
+                              <span class="badge">${esc(sub.group || 'General')}</span>
+                            </div>
+                            <h3 class="card-title">${esc(sub.name)}</h3>
+                            <p class="card-body" style="margin-top:6px;">${esc(sub.description || 'Chapter-wise syllabus and MCQ bank.')}</p>
+                          </div>
+                          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border-light);">
+                            <span class="card-meta">${chapCount} Chapters</span>
+                            <button class="btn btn-ghost btn-sm" onclick="startSubjectPractice('${esc(sub.name)}')">Practice MCQs →</button>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                ` : `<div class="empty-state">No subjects published yet. Administrators can add subjects from the Admin Panel.</div>`}
+              </div>
+            </section>
+          `;
+        }
+
+        case "featuredCourses": {
+          if (!state.courses.length) return "";
+          return `
+            <section class="section-block">
+              <div class="container">
+                <div class="section-header">
+                  <span class="section-eyebrow">Structured Tracks</span>
+                  <h2 class="section-title">${esc(sec.title)}</h2>
+                  <p class="section-desc">${esc(sec.description)}</p>
+                </div>
+                <div class="grid-3">
+                  ${state.courses.slice(0, 6).map(c => `
+                    <div class="card card-hover">
+                      <div>
+                        <div style="display:flex; gap:6px; margin-bottom:8px;">
+                          <span class="badge badge-accent">${esc(c.studentClass || 'HSC')}</span>
+                          <span class="badge">${esc(c.group || 'All Groups')}</span>
+                        </div>
+                        <h3 class="card-title">${esc(c.title)}</h3>
+                        <p class="card-body" style="margin-top:6px;">${esc(c.description)}</p>
+                      </div>
+                      <button class="btn btn-secondary btn-sm" onclick="switchView('practice')">Start Track Practice</button>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        case "mcqPractice": {
+          return `
+            <section class="section-block" style="background:var(--bg-surface);">
+              <div class="container">
+                <div class="card" style="padding:28px; background:var(--bg-page);">
+                  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:20px;">
+                    <div style="max-width:620px;">
+                      <span class="section-eyebrow">Interactive Exam Mode</span>
+                      <h2 class="section-title" style="margin-top:4px;">${esc(sec.title)}</h2>
+                      <p class="section-desc" style="margin-top:6px;">${esc(sec.description)}</p>
+                    </div>
+                    <button class="btn btn-primary btn-lg" onclick="switchView('practice')">Launch MCQ Simulator</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        case "recentQuizzes": {
+          if (!state.user || !state.quizHistory.length) return "";
+          return `
+            <section class="section-block">
+              <div class="container">
+                <div class="section-header section-header-row">
+                  <div>
+                    <span class="section-eyebrow">Performance Log</span>
+                    <h2 class="section-title">${esc(sec.title)}</h2>
+                    <p class="section-desc">${esc(sec.description)}</p>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" onclick="switchView('dashboard')">Full History</button>
+                </div>
+                <div class="grid-3">
+                  ${state.quizHistory.slice(0, 3).map(q => `
+                    <div class="card">
+                      <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span class="badge badge-accent">${esc(q.subject || 'Mixed')}</span>
+                        <span class="badge ${q.percentage >= 70 ? 'badge-success' : 'badge-warning'}">${q.percentage}%</span>
+                      </div>
+                      <div>
+                        <div class="card-title">Score: ${q.score} / ${q.total}</div>
+                        <div class="card-meta">${esc(q.studentClass || 'All Classes')} • ${q.completedAt?.toDate ? q.completedAt.toDate().toLocaleDateString() : 'Recent'}</div>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        case "popularResources": {
+          const resources = cfg.popularResources || DEFAULT_SITE_CONTENT.popularResources;
+          return `
+            <section class="section-block">
+              <div class="container">
+                <div class="section-header">
+                  <span class="section-eyebrow">Study Toolkit</span>
+                  <h2 class="section-title">${esc(sec.title)}</h2>
+                  <p class="section-desc">${esc(sec.description)}</p>
+                </div>
+                <div class="grid-3">
+                  ${resources.map(r => `
+                    <div class="card">
+                      <div>
+                        <span class="badge badge-accent" style="margin-bottom:8px;">${esc(r.tag)}</span>
+                        <h3 class="card-title">${esc(r.title)}</h3>
+                        <p class="card-body" style="margin-top:6px;">${esc(r.desc)}</p>
+                      </div>
+                      <button class="btn btn-ghost btn-sm" style="align-self:flex-start;" onclick="switchView('practice')">Open Resource →</button>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        case "studyTips": {
+          const tips = cfg.studyTips || DEFAULT_SITE_CONTENT.studyTips;
+          return `
+            <section class="section-block">
+              <div class="container">
+                <div class="section-header">
+                  <span class="section-eyebrow">Methodology</span>
+                  <h2 class="section-title">${esc(sec.title)}</h2>
+                  <p class="section-desc">${esc(sec.description)}</p>
+                </div>
+                <div class="grid-3">
+                  ${tips.map((t, idx) => `
+                    <div class="card">
+                      <div>
+                        <span class="badge" style="margin-bottom:8px;">Tip 0${idx + 1}</span>
+                        <h3 class="card-title">${esc(t.title)}</h3>
+                        <p class="card-body" style="margin-top:6px;">${esc(t.body)}</p>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        case "faq": {
+          if (!state.faqs.length) return "";
+          return `
+            <section class="section-block">
+              <div class="container">
+                <div class="section-header">
+                  <span class="section-eyebrow">Support</span>
+                  <h2 class="section-title">${esc(sec.title)}</h2>
+                  <p class="section-desc">${esc(sec.description)}</p>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:10px; max-width:820px;">
+                  ${state.faqs.map(f => `
+                    <div class="faq-item" onclick="this.classList.toggle('open')">
+                      <button type="button" class="faq-question">
+                        <span>${esc(f.question)}</span>
+                        <span>+</span>
+                      </button>
+                      <div class="faq-answer">${esc(f.answer)}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        default:
+          return "";
+      }
+    }
+
+    window.handleHeroAction = function(action) {
+      if (action === "subjects") switchView("subjects");
+      else if (action === "dashboard") switchView("dashboard");
+      else switchView("practice");
+    };
+
+    window.jumpToClassSubjects = function(cls) {
+      switchView("subjects");
+      document.getElementById("subViewClassFilter").value = cls;
+      renderSubjectsExplorer();
+    };
+
+    window.startSubjectPractice = function(subjectName, chapterName = "ALL", topicName = "ALL") {
+      switchView("practice");
+      populatePracticeFilters();
+      document.getElementById("qSubjectSelect").value = subjectName;
+      populatePracticeChapters();
+      if (chapterName !== "ALL") {
+        document.getElementById("qChapterSelect").value = chapterName;
+        populatePracticeTopics();
+      }
+      if (topicName !== "ALL") {
+        document.getElementById("qTopicSelect").value = topicName;
+      }
+      updateMatchingQuestionCount();
+    };
+
+    // ==================== SUBJECTS & CHAPTERS EXPLORER ====================
+    window.renderSubjectsExplorer = function() {
+      const clsFilter = document.getElementById("subViewClassFilter").value;
+      const grpFilter = document.getElementById("subViewGroupFilter").value;
+      const search = document.getElementById("subViewSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("subjectsExplorerGrid");
+
+      const filtered = state.subjects.filter(sub => {
+        if (clsFilter !== "ALL" && sub.studentClass !== clsFilter) return false;
+        if (grpFilter !== "ALL" && sub.group !== grpFilter) return false;
+        if (search) {
+          const chaps = state.chapters.filter(c => c.subjectId === sub.id);
+          const matchSub = (sub.name || "").toLowerCase().includes(search) || (sub.description || "").toLowerCase().includes(search);
+          const matchChap = chaps.some(c => (c.name || "").toLowerCase().includes(search));
+          return matchSub || matchChap;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No subjects match your selected class or search filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(sub => {
+        const chaps = state.chapters.filter(c => c.subjectId === sub.id);
+        return `
+          <div class="card">
+            <div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+                <span class="badge badge-accent">${esc(sub.studentClass || 'All Classes')}</span>
+                <span class="badge">${esc(sub.group || 'General')}</span>
+              </div>
+              <h3 class="card-title">${esc(sub.name)}</h3>
+              <p class="card-body" style="margin-top:4px;">${esc(sub.description || 'Structured chapters and practice questions.')}</p>
+
+              <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+                ${chaps.length ? chaps.map(ch => `
+                  <div style="padding:10px; border-radius:6px; background:var(--bg-page); border:1px solid var(--border-light);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                      <strong style="font-size:13px;">${esc(ch.name)}</strong>
+                      <button class="btn btn-secondary btn-sm" style="padding:4px 8px; font-size:12px;" onclick="startSubjectPractice('${esc(sub.name)}', '${esc(ch.name)}')">Practice</button>
+                    </div>
+                    ${Array.isArray(ch.topics) && ch.topics.length ? `
+                      <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:6px;">
+                        ${ch.topics.map(t => `
+                          <button type="button" class="badge" style="cursor:pointer;" onclick="startSubjectPractice('${esc(sub.name)}', '${esc(ch.name)}', '${esc(t)}')">${esc(t)}</button>
+                        `).join("")}
+                      </div>
+                    ` : ""}
+                  </div>
+                `).join("") : `<span class="card-meta">No chapters added yet.</span>`}
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="startSubjectPractice('${esc(sub.name)}')">Practice Full Subject</button>
+          </div>
+        `;
+      }).join("");
+    };
+
+    // ==================== MCQ PRACTICE & QUIZ ENGINE ====================
+    window.populatePracticeFilters = function() {
+      const subSelect = document.getElementById("qSubjectSelect");
+      const currentSub = subSelect.value;
+      const clsFilter = document.getElementById("qClassSelect").value;
+
+      const subjectNames = new Set();
+      state.subjects.forEach(s => {
+        if (clsFilter === "ALL" || s.studentClass === clsFilter) subjectNames.add(s.name);
+      });
+      state.questions.forEach(q => {
+        if (clsFilter === "ALL" || q.studentClass === clsFilter) {
+          if (q.subject) subjectNames.add(q.subject);
+        }
+      });
+
+      subSelect.innerHTML = `<option value="ALL">All Subjects</option>` +
+        Array.from(subjectNames).sort().map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join("");
+
+      if (Array.from(subjectNames).includes(currentSub)) {
+        subSelect.value = currentSub;
+      }
+      populatePracticeChapters();
+    };
+
+    window.handlePracticeFilterChange = function() {
+      populatePracticeFilters();
+    };
+
+    window.populatePracticeChapters = function() {
+      const subName = document.getElementById("qSubjectSelect").value;
+      const clsFilter = document.getElementById("qClassSelect").value;
+      const chapSelect = document.getElementById("qChapterSelect");
+
+      const chapterNames = new Set();
+      const matchingSubs = state.subjects.filter(s =>
+        (subName === "ALL" || s.name === subName) &&
+        (clsFilter === "ALL" || s.studentClass === clsFilter)
+      );
+      const subIds = new Set(matchingSubs.map(s => s.id));
+      state.chapters.forEach(c => {
+        if (subIds.has(c.subjectId)) chapterNames.add(c.name);
+      });
+      state.questions.forEach(q => {
+        if ((subName === "ALL" || q.subject === subName) && (clsFilter === "ALL" || q.studentClass === clsFilter)) {
+          if (q.chapter) chapterNames.add(q.chapter);
+        }
+      });
+
+      chapSelect.innerHTML = `<option value="ALL">All Chapters</option>` +
+        Array.from(chapterNames).sort().map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+      populatePracticeTopics();
+    };
+
+    window.populatePracticeTopics = function() {
+      const subName = document.getElementById("qSubjectSelect").value;
+      const chapName = document.getElementById("qChapterSelect").value;
+      const topicSelect = document.getElementById("qTopicSelect");
+
+      const topicNames = new Set();
+      state.chapters.forEach(c => {
+        if ((chapName === "ALL" || c.name === chapName) && Array.isArray(c.topics)) {
+          c.topics.forEach(t => topicNames.add(t));
+        }
+      });
+      state.questions.forEach(q => {
+        if ((subName === "ALL" || q.subject === subName) && (chapName === "ALL" || q.chapter === chapName)) {
+          if (q.topic) topicNames.add(q.topic);
+        }
+      });
+
+      topicSelect.innerHTML = `<option value="ALL">All Topics</option>` +
+        Array.from(topicNames).sort().map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+
+      updateMatchingQuestionCount();
+    };
+
+    function getFilteredQuestions() {
+      const cls = document.getElementById("qClassSelect").value;
+      const sub = document.getElementById("qSubjectSelect").value;
+      const chap = document.getElementById("qChapterSelect").value;
+      const topic = document.getElementById("qTopicSelect").value;
+      const diff = document.getElementById("qDifficultySelect").value;
+
+      return state.questions.filter(q => {
+        if (cls !== "ALL" && q.studentClass !== cls) return false;
+        if (sub !== "ALL" && q.subject !== sub) return false;
+        if (chap !== "ALL" && q.chapter !== chap) return false;
+        if (topic !== "ALL" && q.topic !== topic) return false;
+        if (diff !== "ALL" && q.difficulty !== diff) return false;
+        return true;
+      });
+    }
+
+    function updateMatchingQuestionCount() {
+      const matches = getFilteredQuestions();
+      document.getElementById("matchingQuestionCountText").textContent =
+        `${matches.length} published question${matches.length === 1 ? "" : "s"} match your selected filters.`;
+    }
+
+    ["qTopicSelect", "qDifficultySelect"].forEach(id => {
+      document.getElementById(id).addEventListener("change", updateMatchingQuestionCount);
+    });
+
+    window.startQuizSession = function() {
+      let pool = getFilteredQuestions();
+      const notice = document.getElementById("practiceEmptyNotice");
+      if (!pool.length) {
+        notice.innerHTML = `<div class="empty-state">No published questions found for these filters. Try broadening your class, subject, or chapter selection.</div>`;
+        return;
+      }
+      notice.innerHTML = "";
+
+      const mode = document.getElementById("qModeSelect").value;
+      const countLimit = parseInt(document.getElementById("qLimitSelect").value, 10) || 10;
+      const minutes = parseInt(document.getElementById("qTimerSelect").value, 10) || 0;
+
+      if (mode === "random") {
+        pool = [...pool].sort(() => Math.random() - 0.5);
+      }
+      const selectedQuestions = pool.slice(0, countLimit);
+
+      if (state.activeQuiz?.timerInterval) {
+        clearInterval(state.activeQuiz.timerInterval);
+      }
+
+      state.activeQuiz = {
+        questions: selectedQuestions,
+        currentIndex: 0,
+        answers: {}, // { index: optionIndex }
+        revealed: {}, // { index: true }
+        secondsRemaining: minutes > 0 ? minutes * 60 : null,
+        timerInterval: null,
+        subjectScope: document.getElementById("qSubjectSelect").value,
+        classScope: document.getElementById("qClassSelect").value
+      };
+
+      document.getElementById("quizSetupPanel").style.display = "none";
+      document.getElementById("quizResultPanel").style.display = "none";
+      document.getElementById("activeQuizRunner").style.display = "block";
+      document.getElementById("activeQuizHeaderControls").style.display = "flex";
+
+      setupQuizTimer();
+      renderCurrentQuestion();
+    };
+
+    function setupQuizTimer() {
+      const badge = document.getElementById("quizTimerBadge");
+      if (state.activeQuiz.secondsRemaining === null) {
+        badge.textContent = "Untimed Mode";
+        return;
+      }
+      const updateDisplay = () => {
+        const s = state.activeQuiz.secondsRemaining;
+        const mins = Math.floor(s / 60);
+        const secs = s % 60;
+        badge.textContent = `Time: ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      };
+      updateDisplay();
+      state.activeQuiz.timerInterval = setInterval(() => {
+        state.activeQuiz.secondsRemaining -= 1;
+        if (state.activeQuiz.secondsRemaining <= 0) {
+          clearInterval(state.activeQuiz.timerInterval);
+          showToast("Time is up! Submitting your quiz.");
+          finishQuizSession();
+        } else {
+          updateDisplay();
+        }
+      }, 1000);
+    }
+
+    function renderCurrentQuestion() {
+      const quiz = state.activeQuiz;
+      const idx = quiz.currentIndex;
+      const q = quiz.questions[idx];
+      const total = quiz.questions.length;
+
+      document.getElementById("qCurrentCounter").textContent = `Question ${idx + 1} of ${total}`;
+      document.getElementById("qSubjectBadge").textContent = q.subject || "General";
+      document.getElementById("qDifficultyBadge").textContent = q.difficulty || "Medium";
+
+      const sourceParts = [];
+      if (q.source) sourceParts.push(q.source);
+      if (q.examYear) sourceParts.push(q.examYear);
+      document.getElementById("qSourceMeta").textContent = sourceParts.join(" • ");
+
+      document.getElementById("qPromptText").textContent = q.questionText;
+
+      const userChoice = quiz.answers[idx];
+      const isRevealed = !!quiz.revealed[idx];
+      const optionLabels = ["A", "B", "C", "D"];
+
+      document.getElementById("qOptionsContainer").innerHTML = (q.options || []).map((optText, optIdx) => {
+        let cls = "option-btn";
+        if (isRevealed) {
+          cls += " locked";
+          if (optIdx === q.correctIndex) cls += " correct";
+          else if (optIdx === userChoice) cls += " incorrect";
+        } else if (optIdx === userChoice) {
+          cls += " selected";
+        }
+        return `
+          <button type="button" class="${cls}" onclick="selectQuizOption(${optIdx})">
+            <span class="option-key">${optionLabels[optIdx]}</span>
+            <span>${esc(optText)}</span>
+          </button>
+        `;
+      }).join("");
+
+      const feedbackBox = document.getElementById("qInstantFeedback");
+      if (isRevealed) {
+        const isCorrect = userChoice === q.correctIndex;
+        feedbackBox.style.display = "block";
+        feedbackBox.innerHTML = `
+          <strong style="color:${isCorrect ? 'var(--success)' : 'var(--danger)'};">
+            ${isCorrect ? "Correct Answer!" : `Incorrect. Correct option is ${optionLabels[q.correctIndex]}.`}
+          </strong>
+          <p style="margin-top:6px;">${esc(q.explanation || "No additional explanation provided for this question.")}</p>
+        `;
+      } else {
+        feedbackBox.style.display = "none";
+      }
+
+      document.getElementById("prevQBtn").disabled = idx === 0;
+      document.getElementById("nextQBtn").style.display = idx < total - 1 ? "inline-flex" : "none";
+      document.getElementById("submitQuizBtn").style.display = idx === total - 1 ? "inline-flex" : "none";
+
+      renderQuestionNavigator();
+    }
+
+    window.selectQuizOption = function(optIdx) {
+      const quiz = state.activeQuiz;
+      if (quiz.revealed[quiz.currentIndex]) return;
+      quiz.answers[quiz.currentIndex] = optIdx;
+      renderCurrentQuestion();
+    };
+
+    window.revealCurrentAnswer = function() {
+      const quiz = state.activeQuiz;
+      if (quiz.answers[quiz.currentIndex] === undefined) {
+        showToast("Select an option first to check your answer.");
+        return;
+      }
+      quiz.revealed[quiz.currentIndex] = true;
+      renderCurrentQuestion();
+    };
+
+    window.navigateQuestion = function(delta) {
+      const quiz = state.activeQuiz;
+      const next = quiz.currentIndex + delta;
+      if (next >= 0 && next < quiz.questions.length) {
+        quiz.currentIndex = next;
+        renderCurrentQuestion();
+      }
+    };
+
+    window.jumpToQuestion = function(index) {
+      state.activeQuiz.currentIndex = index;
+      renderCurrentQuestion();
+    };
+
+    function renderQuestionNavigator() {
+      const quiz = state.activeQuiz;
+      const answeredCount = Object.keys(quiz.answers).length;
+      document.getElementById("answeredCountLabel").textContent = `${answeredCount} of ${quiz.questions.length} answered`;
+
+      document.getElementById("questionNavigatorGrid").innerHTML = quiz.questions.map((_, i) => {
+        let cls = "q-nav-item";
+        if (i === quiz.currentIndex) cls += " current";
+        if (quiz.answers[i] !== undefined) cls += " answered";
+        return `<button type="button" class="${cls}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
+      }).join("");
+    }
+
+    window.abortQuiz = function() {
+      if (state.activeQuiz?.timerInterval) clearInterval(state.activeQuiz.timerInterval);
+      state.activeQuiz = null;
+      resetQuizUI();
+    };
+
+    window.resetQuizUI = function() {
+      document.getElementById("activeQuizRunner").style.display = "none";
+      document.getElementById("quizResultPanel").style.display = "none";
+      document.getElementById("activeQuizHeaderControls").style.display = "none";
+      document.getElementById("quizSetupPanel").style.display = "block";
+    };
+
+    window.finishQuizSession = async function() {
+      const quiz = state.activeQuiz;
+      if (!quiz) return;
+      if (quiz.timerInterval) clearInterval(quiz.timerInterval);
+
+      let correctCount = 0;
+      quiz.questions.forEach((q, idx) => {
+        if (quiz.answers[idx] === q.correctIndex) correctCount++;
+      });
+
+      const total = quiz.questions.length;
+      const percentage = Math.round((correctCount / total) * 100);
+
+      document.getElementById("activeQuizRunner").style.display = "none";
+      document.getElementById("activeQuizHeaderControls").style.display = "none";
+      document.getElementById("quizResultPanel").style.display = "block";
+
+      document.getElementById("resultScoreHeading").textContent = `You scored ${correctCount} / ${total} (${percentage}%)`;
+      document.getElementById("resultMetaSummary").textContent =
+        `Subject Scope: ${quiz.subjectScope === "ALL" ? "Mixed Subjects" : quiz.subjectScope} • Class: ${quiz.classScope === "ALL" ? "All Classes" : quiz.classScope}`;
+
+      const optionLabels = ["A", "B", "C", "D"];
+      document.getElementById("detailedReviewList").innerHTML = quiz.questions.map((q, idx) => {
+        const chosen = quiz.answers[idx];
+        const isRight = chosen === q.correctIndex;
+        return `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span style="font-weight:600; font-size:13px;">Question ${idx + 1} • ${esc(q.subject || '')}</span>
+              <span class="badge ${isRight ? 'badge-success' : 'badge-danger'}">${isRight ? 'Correct' : (chosen === undefined ? 'Unanswered' : 'Incorrect')}</span>
+            </div>
+            <div style="font-weight:600; font-size:15px;">${esc(q.questionText)}</div>
+            <div style="font-size:14px; color:var(--text-secondary);">
+              <div>Your Answer: <strong>${chosen !== undefined ? `${optionLabels[chosen]}. ${esc(q.options[chosen])}` : "Not attempted"}</strong></div>
+              <div style="color:var(--success);">Correct Answer: <strong>${optionLabels[q.correctIndex]}. ${esc(q.options[q.correctIndex])}</strong></div>
+            </div>
+            ${q.explanation ? `<div class="explanation-box">${esc(q.explanation)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      // Save result to Firestore if student is logged in
+      if (state.user) {
+        try {
+          const resultPayload = {
+            userId: state.user.uid,
+            studentName: state.profile?.fullName || state.user.email,
+            studentClass: quiz.classScope === "ALL" ? (state.profile?.studentClass || "Mixed") : quiz.classScope,
+            subject: quiz.subjectScope === "ALL" ? "Mixed Subjects" : quiz.subjectScope,
+            score: correctCount,
+            total,
+            percentage,
+            completedAt: serverTimestamp()
+          };
+          const docRef = await addDoc(collection(db, "quizResults"), resultPayload);
+          state.quizHistory.unshift({
+            id: docRef.id,
+            ...resultPayload,
+            completedAt: { toDate: () => new Date(), seconds: Math.floor(Date.now() / 1000) }
+          });
+          showToast("Quiz result saved to your dashboard.");
+        } catch (err) {
+          console.error("Failed to save quiz result:", err);
+        }
+      }
+    };
+
+    // ==================== STUDENT DASHBOARD ====================
+    function renderStudentDashboard() {
+      if (!state.user) return;
+      const p = state.profile || {};
+      document.getElementById("dashWelcomeTitle").textContent = `Welcome back, ${p.fullName || state.user.email.split("@")[0]}`;
+      document.getElementById("dashProfileSubtitle").textContent =
+        `${p.institution ? p.institution + " • " : ""}${p.email || state.user.email}`;
+
+      const totalQuizzes = state.quizHistory.length;
+      const avgScore = totalQuizzes
+        ? Math.round(state.quizHistory.reduce((acc, q) => acc + (q.percentage || 0), 0) / totalQuizzes)
+        : 0;
+      const questionsSolved = state.quizHistory.reduce((acc, q) => acc + (q.total || 0), 0);
+
+      document.getElementById("dashTotalQuizzes").textContent = totalQuizzes;
+      document.getElementById("dashAvgScore").textContent = `${avgScore}%`;
+      document.getElementById("dashClassGroup").textContent = p.studentClass ? `${p.studentClass} (${p.group || 'General'})` : "Not set";
+      document.getElementById("dashBoardLabel").textContent = p.board ? `${p.board} Board` : "Complete profile";
+      document.getElementById("dashQuestionsSolved").textContent = questionsSolved;
+
+      // Recommended Subjects
+      const recSubjects = state.subjects.filter(s =>
+        (!p.studentClass || s.studentClass === p.studentClass) &&
+        (!p.group || p.group === "General" || s.group === p.group || s.group === "General")
+      ).slice(0, 4);
+
+      const recContainer = document.getElementById("dashRecommendedSubjects");
+      recContainer.innerHTML = recSubjects.length
+        ? recSubjects.map(s => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border:1px solid var(--border-light); border-radius:6px;">
+              <div>
+                <div style="font-weight:600; font-size:14px;">${esc(s.name)}</div>
+                <div class="card-meta">${esc(s.studentClass)} • ${esc(s.group)}</div>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="startSubjectPractice('${esc(s.name)}')">Practice</button>
+            </div>
+          `).join("")
+        : `<div class="card-meta">Update your Class & Group in your profile to see tailored subjects.</div>`;
+
+      // Recent Activity
+      const actContainer = document.getElementById("dashRecentActivity");
+      actContainer.innerHTML = state.quizHistory.length
+        ? state.quizHistory.slice(0, 4).map(q => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border:1px solid var(--border-light); border-radius:6px;">
+              <div>
+                <div style="font-weight:500; font-size:14px;">Completed ${esc(q.subject)} quiz</div>
+                <div class="card-meta">${q.completedAt?.toDate ? q.completedAt.toDate().toLocaleDateString() : 'Recently'}</div>
+              </div>
+              <span class="badge ${q.percentage >= 70 ? 'badge-success' : 'badge-accent'}">${q.score}/${q.total} (${q.percentage}%)</span>
+            </div>
+          `).join("")
+        : `<div class="card-meta">No recent quiz activity yet. Start your first practice session!</div>`;
+
+      // History Table
+      const tbody = document.getElementById("dashHistoryTableBody");
+      tbody.innerHTML = state.quizHistory.length
+        ? state.quizHistory.map(q => `
+            <tr>
+              <td>${q.completedAt?.toDate ? q.completedAt.toDate().toLocaleDateString() : 'Recent'}</td>
+              <td><strong>${esc(q.subject)}</strong></td>
+              <td>${esc(q.studentClass)}</td>
+              <td>${q.score} / ${q.total}</td>
+              <td><span class="badge ${q.percentage >= 70 ? 'badge-success' : 'badge-warning'}">${q.percentage}%</span></td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No quiz attempts recorded yet.</td></tr>`;
+    }
+
+    // Boot
+    loadPlatformData();
+  </script>
+</body>
+</html>
