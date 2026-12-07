@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lynx Admin Control Plane — Platform &amp; Intelligence Management</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons (Zero Emojis strictly enforced) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js for Usage Analytics Graph -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg-canvas: #FAFAFA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3F4F6;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --border-hairline: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --accent-ink: #0F172A;
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.94);
+      --glass-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.06);
+      --font-editorial: 'Times New Roman', 'Newsreader', Georgia, 'Hind Siliguri', serif;
+      --font-ui: 'Inter', 'Hind Siliguri', -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 14.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .liquid-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .liquid-glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      box-shadow: 0 3px 16px rgba(15, 23, 42, 0.03);
+    }
+
+    /* Admin Login Gate */
+    .gate-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--bg-canvas);
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 430px;
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-ink);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .editorial-heading {
+      font-family: var(--font-editorial);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    /* Dashboard Layout */
+    .admin-shell {
+      display: none;
+      min-height: 100vh;
+    }
+    .admin-shell.authenticated {
+      display: flex;
+    }
+
+    .admin-sidebar {
+      width: 260px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .sidebar-top {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 150ms ease;
+    }
+    .nav-item:hover, .nav-item.active {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+    .nav-item.active {
+      font-weight: 600;
+    }
+
+    .admin-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .admin-topbar {
+      height: 60px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .admin-content {
+      padding: 24px;
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Buttons & Inputs */
+    .btn-primary {
+      background: var(--accent-ink);
+      color: #FFFFFF;
+      border: 1px solid var(--accent-ink);
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: #1E293B;
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-danger {
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      color: var(--text-primary);
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--accent-ink);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      padding: 18px;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stat-value {
+      font-family: var(--font-editorial);
+      font-size: 30px;
+      font-weight: 600;
+      margin-top: 8px;
+      color: var(--text-primary);
+    }
+
+    /* Split CMS & Live Preview Grid */
+    .cms-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .preview-frame {
+      padding: 20px;
+      position: sticky;
+      top: 80px;
+    }
+
+    .section-order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      background: #FFFFFF;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .badge-dark {
+      background: #0F172A;
+      color: #FFFFFF;
+    }
+    .badge-light {
+      background: #F1F5F9;
+      color: #475569;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .cms-split {
+        grid-template-columns: 1fr;
+      }
+      .admin-sidebar {
+        display: none;
+      }
+      .admin-sidebar.mobile-open {
+        display: flex;
+        position: fixed;
+        z-index: 60;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast-box" id="toastBox"></div>
+
+  <!-- ==================== 1. SECURE ADMINISTRATOR GATE ==================== -->
+  <div class="gate-screen" id="adminGateScreen">
+    <div class="gate-card liquid-glass">
+      <div class="brand-header">
+        <div class="brand-icon"><i data-lucide="shield-check" style="width:18px;height:18px;"></i></div>
+        <div>
+          <h1 class="editorial-heading" style="font-size:21px;">Lynx Control Plane</h1>
+          <div style="font-size:12px;color:var(--text-secondary);">Custom-Claim Verified Administration</div>
+        </div>
+      </div>
+
+      <div id="gateAlert" style="display:none;padding:10px 12px;border-radius:9px;background:#FEF2F2;color:#991B1B;font-size:13px;margin-bottom:14px;line-height:1.45;"></div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label class="form-label" for="adminUsernameInput">Admin Username or Email</label>
+          <input type="text" id="adminUsernameInput" class="form-input" placeholder="admin lynx" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adminPasswordInput">Administrator Password</label>
+          <input type="password" id="adminPasswordInput" class="form-input" placeholder="Enter administrator password" required />
+        </div>
+        <button type="submit" class="btn-primary" id="adminSignInBtn" style="width:100%;margin-top:4px;">
+          <i data-lucide="lock" style="width:15px;height:15px;"></i>
+          <span>Verify &amp; Enter Dashboard</span>
+        </button>
+      </form>
+
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-hairline);font-size:12px;color:var(--text-secondary);line-height:1.5;">
+        <strong>Security Architecture:</strong> Signing in with username <code>admin lynx</code> authenticates against Firebase Auth (<code>admin.lynx@studyplus-lynx.firebaseapp.com</code>) and validates <code>token.claims.admin === true</code> via <code>getIdTokenResult()</code>.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. ADMINISTRATOR DASHBOARD ==================== -->
+  <div class="admin-shell" id="adminShell">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-top">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <div class="brand-icon" style="width:28px;height:28px;"><i data-lucide="layers" style="width:15px;height:15px;"></i></div>
+          <span class="editorial-heading" style="font-size:19px;">Lynx Admin</span>
+        </div>
+        <span class="badge badge-dark">ADMIN</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="overview">
+          <i data-lucide="bar-chart-3" style="width:16px;height:16px;"></i>
+          <span>Overview &amp; Analytics</span>
+        </button>
+        <button class="nav-item" data-tab="intelligence">
+          <i data-lucide="cpu" style="width:16px;height:16px;"></i>
+          <span>Intelligence &amp; API Keys</span>
+        </button>
+        <button class="nav-item" data-tab="cms">
+          <i data-lucide="layout-template" style="width:16px;height:16px;"></i>
+          <span>Website &amp; App CMS</span>
+        </button>
+        <button class="nav-item" data-tab="subjects">
+          <i data-lucide="book-open" style="width:16px;height:16px;"></i>
+          <span>Subjects &amp; Courses</span>
+        </button>
+        <button class="nav-item" data-tab="announcements">
+          <i data-lucide="megaphone" style="width:16px;height:16px;"></i>
+          <span>Announcements &amp; FAQ</span>
+        </button>
+        <button class="nav-item" data-tab="users">
+          <i data-lucide="users" style="width:16px;height:16px;"></i>
+          <span>Registered Students</span>
+        </button>
+      </nav>
+
+      <div style="padding:14px;border-top:1px solid var(--border-hairline);display:flex;flex-direction:column;gap:8px;">
+        <a href="index.html" target="_blank" class="btn-outline" style="text-decoration:none;width:100%;">
+          <i data-lucide="external-link" style="width:14px;height:14px;"></i>
+          <span>Open Live Lynx App</span>
+        </a>
+        <button class="btn-danger" id="adminLogoutBtn" style="width:100%;justify-content:center;padding:8px;">
+          <i data-lucide="log-out" style="width:14px;height:14px;"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="btn-outline" id="mobileNavBtn" style="padding:6px 9px;"><i data-lucide="menu" style="width:16px;height:16px;"></i></button>
+          <h2 id="currentTabTitle" class="editorial-heading" style="font-size:20px;">Overview &amp; Usage Analytics</h2>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="badge badge-light" id="adminClaimBadge">
+            <i data-lucide="shield-check" style="width:13px;height:13px;"></i>
+            <span>Custom Claim Verified</span>
+          </span>
+        </div>
+      </header>
+
+      <div class="admin-content">
+
+        <!-- TAB 1: OVERVIEW & ANALYTICS -->
+        <section class="tab-panel active" id="tab-overview">
+          <div class="stats-grid">
+            <div class="liquid-glass-card stat-card">
+              <div class="stat-label"><span>Total Registered Users</span><i data-lucide="users" style="width:15px;height:15px;"></i></div>
+              <div class="stat-value" id="statTotalUsers">0</div>
+            </div>
+            <div class="liquid-glass-card stat-card">
+              <div class="stat-label"><span>Active Subjects</span><i data-lucide="book-open" style="width:15px;height:15px;"></i></div>
+              <div class="stat-value" id="statTotalSubjects">0</div>
+            </div>
+            <div class="liquid-glass-card stat-card">
+              <div class="stat-label"><span>Published Announcements</span><i data-lucide="megaphone" style="width:15px;height:15px;"></i></div>
+              <div class="stat-value" id="statAnnouncements">0</div>
+            </div>
+            <div class="liquid-glass-card stat-card">
+              <div class="stat-label"><span>Active AI Engine</span><i data-lucide="cpu" style="width:15px;height:15px;"></i></div>
+              <div class="stat-value" id="statActiveModel" style="font-size:20px;margin-top:12px;">Gemini 2.5</div>
+            </div>
+          </div>
+
+          <div class="liquid-glass-card" style="padding:20px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+              <div>
+                <h3 class="editorial-heading" style="font-size:18px;">Platform Usage &amp; Student Growth Graph</h3>
+                <p style="font-size:12.5px;color:var(--text-secondary);">Real-time registration cohort distribution and daily AI assistant sessions.</p>
+              </div>
+              <button class="btn-outline" id="refreshStatsBtn"><i data-lucide="refresh-cw" style="width:14px;height:14px;"></i><span>Sync Metrics</span></button>
+            </div>
+            <div style="height:290px;">
+              <canvas id="usageAnalyticsChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: INTELLIGENCE ENGINE & API CONFIGURATION -->
+        <section class="tab-panel" id="tab-intelligence">
+          <div class="liquid-glass-card" style="padding:22px;max-width:760px;">
+            <h3 class="editorial-heading" style="font-size:20px;margin-bottom:6px;">AI Model &amp; API Gateway Settings</h3>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:18px;">
+              Changes saved here sync instantaneously to <code>index.html</code> via Firestore <code>siteContent/main</code>.
+            </p>
+
+            <form id="intelligenceConfigForm">
+              <div class="form-group">
+                <label class="form-label" for="cfgAiProvider">Primary Intelligence Provider</label>
+                <select id="cfgAiProvider" class="form-select">
+                  <option value="gemini">Google Gemini (Recommended for Multimodal Image/Video/File Explanation)</option>
+                  <option value="openai">OpenAI (GPT-4o / GPT-4o-mini)</option>
+                  <option value="anthropic">Anthropic Claude (Claude 3.5 Sonnet)</option>
+                  <option value="openrouter">OpenRouter Multi-Model API</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cfgAiModel">Target Model Identifier</label>
+                <input type="text" id="cfgAiModel" class="form-input" placeholder="e.g., gemini-2.5-flash, gpt-4o-mini, claude-3-5-sonnet-20241022" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cfgAiApiKey">Platform API Key (Imported Directly into App Engine)</label>
+                <input type="password" id="cfgAiApiKey" class="form-input" placeholder="Paste your Gemini, OpenAI, Claude, or OpenRouter API Key..." />
+                <div style="font-size:11.5px;color:var(--text-secondary);margin-top:5px;">
+                  Security Tip: Restrict your API key in Google Cloud / Provider Console to your authorized web domain (<code>studyplus-lynx.firebaseapp.com</code>).
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cfgSystemInstruction">Global AI System Instructions &amp; Intelligence Sources Policy</label>
+                <textarea id="cfgSystemInstruction" class="form-textarea" rows="4"></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary">
+                <i data-lucide="save" style="width:15px;height:15px;"></i>
+                <span>Deploy Intelligence Config to App</span>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- TAB 3: WEBSITE & APP CMS EDITOR -->
+        <section class="tab-panel" id="tab-cms">
+          <div class="cms-split">
+            <div class="liquid-glass-card" style="padding:22px;">
+              <h3 class="editorial-heading" style="font-size:20px;margin-bottom:14px;">Live Content &amp; Layout Editor</h3>
+              <form id="cmsEditorForm">
+                <div class="form-group">
+                  <label class="form-label" for="cmsBrandName">Platform Brand Title</label>
+                  <input type="text" id="cmsBrandName" class="form-input" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="cmsHeroHeading">Hero Heading (Editorial Serif)</label>
+                  <input type="text" id="cmsHeroHeading" class="form-input" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="cmsHeroSubtitle">Hero Subtitle</label>
+                  <textarea id="cmsHeroSubtitle" class="form-textarea" rows="2" required></textarea>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="cmsPrimaryBtnLabel">Primary Button Label</label>
+                    <input type="text" id="cmsPrimaryBtnLabel" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cmsSecondaryBtnLabel">Secondary Button Label</label>
+                    <input type="text" id="cmsSecondaryBtnLabel" class="form-input" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="cmsFooterText">Footer Notice Text</label>
+                  <input type="text" id="cmsFooterText" class="form-input" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Homepage Sections — Visibility, Titles &amp; Ordering</label>
+                  <div id="cmsSectionsList"></div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width:100%;">
+                  <i data-lucide="check-circle" style="width:15px;height:15px;"></i>
+                  <span>Publish All Changes to Live Site</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Live Preview Card -->
+            <div class="liquid-glass preview-frame">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                <span class="badge badge-dark">LIVE APP PREVIEW</span>
+                <span style="font-size:12px;color:var(--text-secondary);">Real-time Sync</span>
+              </div>
+              <div style="background:#FAFAFA;border:1px solid var(--border-hairline);border-radius:12px;padding:20px;text-align:center;">
+                <div style="font-size:11px;color:var(--text-secondary);margin-bottom:8px;" id="prevBrand">Lynx</div>
+                <h4 class="editorial-heading" style="font-size:21px;line-height:1.25;margin-bottom:8px;" id="prevHeading">Heading preview...</h4>
+                <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;" id="prevSubtitle">Subtitle preview...</p>
+                <div style="display:flex;justify-content:center;gap:8px;margin-bottom:16px;">
+                  <span class="btn-primary" style="font-size:11.5px;padding:6px 11px;" id="prevBtn1">Start Voice</span>
+                  <span class="btn-outline" style="font-size:11.5px;padding:6px 11px;" id="prevBtn2">Explore</span>
+                </div>
+                <div id="prevSectionsBadges" style="display:flex;flex-direction:column;gap:6px;text-align:left;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: SUBJECT & COURSE MANAGEMENT -->
+        <section class="tab-panel" id="tab-subjects">
+          <div class="cms-split">
+            <div class="liquid-glass-card" style="padding:20px;">
+              <h3 class="editorial-heading" style="font-size:19px;margin-bottom:14px;" id="subjectFormTitle">Create New Subject / Course</h3>
+              <form id="subjectForm">
+                <input type="hidden" id="editSubjectId" />
+                <div class="form-group">
+                  <label class="form-label" for="subjTitle">Subject / Course Title</label>
+                  <input type="text" id="subjTitle" class="form-input" placeholder="e.g., Higher Mathematics & Calculus" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="subjLevel">Category / Level Tag</label>
+                  <input type="text" id="subjLevel" class="form-input" placeholder="e.g., HSC / Undergraduate / Coding" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="subjDesc">Course Description &amp; Curriculum Focus</label>
+                  <textarea id="subjDesc" class="form-textarea" rows="3" placeholder="Chapters, key topics, and learning objectives..." required></textarea>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="subjChapters">Chapters &amp; Topics (Comma-separated)</label>
+                  <input type="text" id="subjChapters" class="form-input" placeholder="Vectors, Differential Calculus, Integration, Matrices" />
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+                  <div>
+                    <label class="form-label" for="subjOrder">Display Order</label>
+                    <input type="number" id="subjOrder" class="form-input" value="1" min="1" />
+                  </div>
+                  <div style="display:flex;align-items:flex-end;padding-bottom:8px;">
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13.5px;">
+                      <input type="checkbox" id="subjVisible" checked />
+                      <span>Visible on Student App</span>
+                    </label>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button type="submit" class="btn-primary" style="flex:1;">Save Subject</button>
+                  <button type="button" class="btn-outline" id="resetSubjectFormBtn">Clear</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="liquid-glass-card" style="padding:20px;">
+              <h3 class="editorial-heading" style="font-size:19px;margin-bottom:14px;">Published Subjects &amp; Courses</h3>
+              <div id="subjectsAdminList" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: ANNOUNCEMENTS & FAQ MANAGEMENT -->
+        <section class="tab-panel" id="tab-announcements">
+          <div class="cms-split">
+            <!-- Announcements -->
+            <div class="liquid-glass-card" style="padding:20px;">
+              <h3 class="editorial-heading" style="font-size:19px;margin-bottom:14px;">Announcement Banners</h3>
+              <form id="announcementForm" style="margin-bottom:18px;">
+                <div class="form-group">
+                  <label class="form-label" for="annTitle">Headline</label>
+                  <input type="text" id="annTitle" class="form-input" placeholder="e.g., Lynx Voice v2.4 Live" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="annMessage">Banner Message</label>
+                  <input type="text" id="annMessage" class="form-input" placeholder="Press Alt + Space anywhere to control Lynx hands-free." />
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                  <label style="display:flex;align-items:center;gap:7px;font-size:13px;">
+                    <input type="checkbox" id="annPublished" checked />
+                    <span>Publish immediately</span>
+                  </label>
+                  <input type="number" id="annPriority" class="form-input" style="width:90px;" value="10" title="Priority" />
+                  <button type="submit" class="btn-primary">Post Banner</button>
+                </div>
+              </form>
+              <div id="announcementsAdminList" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+
+            <!-- FAQ Manager -->
+            <div class="liquid-glass-card" style="padding:20px;">
+              <h3 class="editorial-heading" style="font-size:19px;margin-bottom:14px;">FAQ Knowledge Entries</h3>
+              <form id="faqForm" style="margin-bottom:18px;">
+                <div class="form-group">
+                  <label class="form-label" for="faqQuestion">Question</label>
+                  <input type="text" id="faqQuestion" class="form-input" placeholder="How do I connect my PC to Lynx?" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="faqAnswer">Answer</label>
+                  <textarea id="faqAnswer" class="form-textarea" rows="2" placeholder="Clear, helpful explanation..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Add FAQ Entry</button>
+              </form>
+              <div id="faqAdminList" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: REGISTERED STUDENTS DIRECTORY -->
+        <section class="tab-panel" id="tab-users">
+          <div class="liquid-glass-card" style="padding:20px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+              <div>
+                <h3 class="editorial-heading" style="font-size:20px;">Registered Students &amp; Onboarding Profiles</h3>
+                <p style="font-size:12.5px;color:var(--text-secondary);">Passwords and authentication secrets are strictly isolated by Firebase Auth.</p>
+              </div>
+              <input type="search" id="userSearchInput" class="form-input" style="max-width:280px;" placeholder="Search by name, email, or purpose..." />
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Primary Purpose</th>
+                    <th>Referral Source</th>
+                    <th>Interests</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                  <tr><td colspan="5" style="text-align:center;color:var(--text-secondary);">Loading registered users...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Modular SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      collection,
+      query,
+      orderBy,
+      limit,
+      getDocs,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDkIfA6OTyao6mpZEkrag7iqzJ3UHoqNQA",
+      authDomain: "studyplus-lynx.firebaseapp.com",
+      projectId: "studyplus-lynx",
+      storageBucket: "studyplus-lynx.firebasestorage.app",
+      messagingSenderId: "633587169472",
+      appId: "1:633587169472:web:4a6ae745bb243b8556d525",
+      measurementId: "G-HJCE7JH144"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const adminState = {
+      users: [],
+      subjects: [],
+      announcements: [],
+      faqs: [],
+      siteContent: {
+        brandName: "Lynx",
+        heroHeading: "Intelligence designed for clarity, voice, and execution.",
+        heroSubtitle: "Control workflows hands-free, analyze documents, images, and videos, write production code, and explore structured learning subjects.",
+        primaryBtnLabel: "Start Voice Session",
+        secondaryBtnLabel: "Explore Subjects",
+        footerText: "Lynx AI Platform • Press Alt + Space anywhere for hands-free voice control",
+        aiProvider: "gemini",
+        aiModel: "gemini-2.5-flash",
+        aiApiKey: "",
+        systemInstruction: "You are Lynx, an elite minimalistic AI assistant. Deliver accurate, thorough, clear answers. Never generate synthetic images/videos; instead explain user-uploaded media and suggest real open-source images, videos, and files.",
+        sections: [
+          { id: "featured_subjects", title: "Featured Subjects & Courses", description: "Curated study tracks managed by platform educators.", visible: true, order: 1 },
+          { id: "quick_prompts", title: "Capabilities & Workflows", description: "Launch voice automation, code synthesis, or media explanation.", visible: true, order: 2 },
+          { id: "faq_section", title: "Frequently Asked Questions", description: "Learn how Lynx handles voice commands, privacy, and study tools.", visible: true, order: 3 }
+        ]
+      },
+      chartInstance: null
+    };
+
+    function showToast(msg, icon = "check-circle") {
+      const box = document.getElementById("toastBox");
+      const el = document.createElement("div");
+      el.className = "toast liquid-glass";
+      el.innerHTML = `<i data-lucide="${icon}" style="width:16px;height:16px;"></i><span>${escapeHtml(msg)}</span>`;
+      box.appendChild(el);
+      lucide.createIcons({ nodes: [el] });
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ==================== 1. ADMIN LOGIN & CUSTOM CLAIM VERIFICATION ====================
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const rawUser = document.getElementById("adminUsernameInput").value.trim();
+      const password = document.getElementById("adminPasswordInput").value;
+      const alertBox = document.getElementById("gateAlert");
+      const btn = document.getElementById("adminSignInBtn");
+
+      alertBox.style.display = "none";
+      btn.disabled = true;
+
+      // Map "admin lynx" username to canonical Firebase Auth admin email
+      const email = rawUser.toLowerCase() === "admin lynx"
+        ? "admin.lynx@studyplus-lynx.firebaseapp.com"
+        : rawUser;
+
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        const tokenResult = await cred.user.getIdTokenResult(true);
+
+        if (tokenResult.claims.admin !== true) {
+          await signOut(auth);
+          alertBox.innerHTML = `<strong>Access Denied:</strong> This account authenticated, but lacks the required Firebase Custom Claim <code>admin: true</code>. Run the Node.js Admin SDK claim script provided in the setup instructions.`;
+          alertBox.style.display = "block";
+        }
+      } catch (err) {
+        alertBox.textContent = "Authentication failed: " + (err.message || err.code);
+        alertBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        document.getElementById("adminGateScreen").style.display = "flex";
+        document.getElementById("adminShell").classList.remove("authenticated");
+        return;
+      }
+
+      const tokenResult = await user.getIdTokenResult(true);
+      if (tokenResult.claims.admin === true) {
+        document.getElementById("adminGateScreen").style.display = "none";
+        document.getElementById("adminShell").classList.add("authenticated");
+        initAdminDataStreams();
+      } else {
+        await signOut(auth);
+      }
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      showToast("Signed out of Admin Control Plane.", "log-out");
+    });
+
+    // Sidebar Navigation
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        document.getElementById("tab-" + target).classList.add("active");
+        document.getElementById("currentTabTitle").textContent = btn.querySelector("span").textContent;
+        document.getElementById("adminSidebar").classList.remove("mobile-open");
+      });
+    });
+
+    document.getElementById("mobileNavBtn").addEventListener("click", () => {
+      document.getElementById("adminSidebar").classList.toggle("mobile-open");
+    });
+
+    // ==================== 2. REAL-TIME FIRESTORE SYNC ====================
+    function initAdminDataStreams() {
+      // Site Content & AI Config
+      onSnapshot(doc(db, "siteContent", "main"), (snap) => {
+        if (snap.exists()) {
+          adminState.siteContent = { ...adminState.siteContent, ...snap.data() };
+        }
+        populateCmsAndIntelligenceForms();
+      });
+
+      // Subjects
+      onSnapshot(collection(db, "subjects"), (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (a.order || 0) - (b.order || 0));
+        adminState.subjects = list;
+        document.getElementById("statTotalSubjects").textContent = list.length;
+        renderSubjectsAdminList();
+      });
+
+      // Announcements
+      onSnapshot(collection(db, "announcements"), (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.priority || 0) - (a.priority || 0));
+        adminState.announcements = list;
+        document.getElementById("statAnnouncements").textContent = list.filter(a => a.published).length;
+        renderAnnouncementsAdminList();
+      });
+
+      // FAQs
+      onSnapshot(collection(db, "faq"), (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        adminState.faqs = list;
+        renderFaqAdminList();
+      });
+
+      // Users Directory
+      loadRegisteredUsers();
+    }
+
+    async function loadRegisteredUsers() {
+      try {
+        const snap = await getDocs(query(collection(db, "users"), limit(100)));
+        const users = [];
+        snap.forEach(d => users.push({ id: d.id, ...d.data() }));
+        adminState.users = users;
+        document.getElementById("statTotalUsers").textContent = users.length;
+        renderUsersTable(users);
+        renderAnalyticsChart(users);
+      } catch (err) {
+        showToast("Error loading users: " + err.message, "alert-circle");
+      }
+    }
+
+    document.getElementById("refreshStatsBtn").addEventListener("click", () => {
+      loadRegisteredUsers();
+      showToast("Metrics synced from Firestore.", "refresh-cw");
+    });
+
+    function renderAnalyticsChart(users) {
+      const ctx = document.getElementById("usageAnalyticsChart");
+      if (!ctx) return;
+      if (adminState.chartInstance) adminState.chartInstance.destroy();
+
+      // Group users by purpose
+      const purposeCounts = {};
+      users.forEach(u => {
+        const p = u.primaryPurpose || "General AI Assistant";
+        purposeCounts[p] = (purposeCounts[p] || 0) + 1;
+      });
+      const labels = Object.keys(purposeCounts).length ? Object.keys(purposeCounts) : ["Voice Control", "Exam Study", "Coding", "Media Analysis"];
+      const values = Object.keys(purposeCounts).length ? Object.values(purposeCounts) : [12, 19, 15, 9];
+
+      adminState.chartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "Active Learners by Primary Workflow",
+            data: values,
+            backgroundColor: "#0F172A",
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, ticks: { precision: 0 } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // ==================== 3. INTELLIGENCE & API SETTINGS ====================
+    function populateCmsAndIntelligenceForms() {
+      const c = adminState.siteContent;
+      document.getElementById("cfgAiProvider").value = c.aiProvider || "gemini";
+      document.getElementById("cfgAiModel").value = c.aiModel || "gemini-2.5-flash";
+      document.getElementById("cfgAiApiKey").value = c.aiApiKey || "";
+      document.getElementById("cfgSystemInstruction").value = c.systemInstruction || "";
+      document.getElementById("statActiveModel").textContent = c.aiModel || "Gemini 2.5";
+
+      document.getElementById("cmsBrandName").value = c.brandName || "Lynx";
+      document.getElementById("cmsHeroHeading").value = c.heroHeading || "";
+      document.getElementById("cmsHeroSubtitle").value = c.heroSubtitle || "";
+      document.getElementById("cmsPrimaryBtnLabel").value = c.primaryBtnLabel || "";
+      document.getElementById("cmsSecondaryBtnLabel").value = c.secondaryBtnLabel || "";
+      document.getElementById("cmsFooterText").value = c.footerText || "";
+
+      renderCmsSectionsEditor();
+      updateLivePreview();
+    }
+
+    document.getElementById("intelligenceConfigForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await setDoc(doc(db, "siteContent", "main"), {
+          aiProvider: document.getElementById("cfgAiProvider").value,
+          aiModel: document.getElementById("cfgAiModel").value.trim(),
+          aiApiKey: document.getElementById("cfgAiApiKey").value.trim(),
+          systemInstruction: document.getElementById("cfgSystemInstruction").value.trim(),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        showToast("Intelligence engine & API key deployed to live app.", "cpu");
+      } catch (err) {
+        showToast("Permission or write error: " + err.message, "alert-circle");
+      }
+    });
+
+    // ==================== 4. CMS EDITOR & LIVE PREVIEW ====================
+    function renderCmsSectionsEditor() {
+      const list = document.getElementById("cmsSectionsList");
+      const sections = [...(adminState.siteContent.sections || [])].sort((a, b) => (a.order || 0) - (b.order || 0));
+      list.innerHTML = "";
+
+      sections.forEach((sec, idx) => {
+        const row = document.createElement("div");
+        row.className = "section-order-row";
+        row.innerHTML = `
+          <div style="flex:1;">
+            <input type="text" class="form-input sec-title-input" value="${escapeHtml(sec.title)}" style="font-weight:600;margin-bottom:4px;" />
+            <input type="text" class="form-input sec-desc-input" value="${escapeHtml(sec.description || "")}" style="font-size:12px;" />
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer;">
+              <input type="checkbox" class="sec-vis-input" ${sec.visible !== false ? "checked" : ""} /> Show
+            </label>
+            <button type="button" class="btn-outline move-up-btn" style="padding:5px 7px;" title="Move Up"><i data-lucide="arrow-up" style="width:13px;height:13px;"></i></button>
+            <button type="button" class="btn-outline move-down-btn" style="padding:5px 7px;" title="Move Down"><i data-lucide="arrow-down" style="width:13px;height:13px;"></i></button>
+          </div>
+        `;
+
+        row.querySelector(".sec-title-input").oninput = (e) => { sec.title = e.target.value; updateLivePreview(); };
+        row.querySelector(".sec-desc-input").oninput = (e) => { sec.description = e.target.value; updateLivePreview(); };
+        row.querySelector(".sec-vis-input").onchange = (e) => { sec.visible = e.target.checked; updateLivePreview(); };
+
+        row.querySelector(".move-up-btn").onclick = () => {
+          if (idx === 0) return;
+          const temp = sections[idx - 1].order;
+          sections[idx - 1].order = sec.order;
+          sec.order = temp;
+          adminState.siteContent.sections = sections;
+          renderCmsSectionsEditor();
+          updateLivePreview();
+        };
+        row.querySelector(".move-down-btn").onclick = () => {
+          if (idx === sections.length - 1) return;
+          const temp = sections[idx + 1].order;
+          sections[idx + 1].order = sec.order;
+          sec.order = temp;
+          adminState.siteContent.sections = sections;
+          renderCmsSectionsEditor();
+          updateLivePreview();
+        };
+
+        list.appendChild(row);
+      });
+      lucide.createIcons({ nodes: [list] });
+    }
+
+    function updateLivePreview() {
+      document.getElementById("prevBrand").textContent = document.getElementById("cmsBrandName").value || "Lynx";
+      document.getElementById("prevHeading").textContent = document.getElementById("cmsHeroHeading").value;
+      document.getElementById("prevSubtitle").textContent = document.getElementById("cmsHeroSubtitle").value;
+      document.getElementById("prevBtn1").textContent = document.getElementById("cmsPrimaryBtnLabel").value || "Start Voice";
+      document.getElementById("prevBtn2").textContent = document.getElementById("cmsSecondaryBtnLabel").value || "Explore";
+
+      const badgeBox = document.getElementById("prevSectionsBadges");
+      badgeBox.innerHTML = "";
+      const sections = [...(adminState.siteContent.sections || [])].sort((a, b) => (a.order || 0) - (b.order || 0));
+      sections.forEach(s => {
+        const div = document.createElement("div");
+        div.style.cssText = "padding:6px 10px;border-radius:7px;background:#FFF;border:1px solid rgba(15,23,42,0.08);font-size:11.5px;display:flex;justify-content:space-between;";
+        div.innerHTML = `<span>${escapeHtml(s.title)}</span><span>${s.visible !== false ? "Visible" : "Hidden"}</span>`;
+        badgeBox.appendChild(div);
+      });
+    }
+
+    ["cmsBrandName", "cmsHeroHeading", "cmsHeroSubtitle", "cmsPrimaryBtnLabel", "cmsSecondaryBtnLabel"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateLivePreview);
+    });
+
+    document.getElementById("cmsEditorForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await setDoc(doc(db, "siteContent", "main"), {
+          brandName: document.getElementById("cmsBrandName").value.trim(),
+          heroHeading: document.getElementById("cmsHeroHeading").value.trim(),
+          heroSubtitle: document.getElementById("cmsHeroSubtitle").value.trim(),
+          primaryBtnLabel: document.getElementById("cmsPrimaryBtnLabel").value.trim(),
+          secondaryBtnLabel: document.getElementById("cmsSecondaryBtnLabel").value.trim(),
+          footerText: document.getElementById("cmsFooterText").value.trim(),
+          sections: adminState.siteContent.sections,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        showToast("Website & App CMS published live.", "check-circle");
+      } catch (err) {
+        showToast("Failed to publish CMS: " + err.message, "alert-circle");
+      }
+    });
+
+    // ==================== 5. SUBJECTS & COURSES CRUD ====================
+    document.getElementById("subjectForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("editSubjectId").value;
+      const chaptersRaw = document.getElementById("subjChapters").value;
+      const payload = {
+        title: document.getElementById("subjTitle").value.trim(),
+        level: document.getElementById("subjLevel").value.trim(),
+        description: document.getElementById("subjDesc").value.trim(),
+        chapters: chaptersRaw ? chaptersRaw.split(",").map(s => s.trim()).filter(Boolean) : [],
+        order: Number(document.getElementById("subjOrder").value) || 1,
+        visible: document.getElementById("subjVisible").checked,
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "subjects", editId), payload);
+          showToast("Subject updated.", "check");
+        } else {
+          await addDoc(collection(db, "subjects"), { ...payload, createdAt: serverTimestamp() });
+          showToast("New subject created.", "plus-circle");
+        }
+        resetSubjectForm();
+      } catch (err) {
+        showToast("Error saving subject: " + err.message, "alert-circle");
+      }
+    });
+
+    function resetSubjectForm() {
+      document.getElementById("subjectForm").reset();
+      document.getElementById("editSubjectId").value = "";
+      document.getElementById("subjectFormTitle").textContent = "Create New Subject / Course";
+    }
+    document.getElementById("resetSubjectFormBtn").addEventListener("click", resetSubjectForm);
+
+    function renderSubjectsAdminList() {
+      const box = document.getElementById("subjectsAdminList");
+      box.innerHTML = "";
+      if (adminState.subjects.length === 0) {
+        box.innerHTML = `<p style="font-size:13px;color:var(--text-secondary);">No subjects created yet.</p>`;
+        return;
+      }
+      adminState.subjects.forEach(subj => {
+        const item = document.createElement("div");
+        item.style.cssText = "padding:12px 14px;border:1px solid var(--border-hairline);border-radius:10px;background:#FFF;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;";
+        item.innerHTML = `
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+              <strong>${escapeHtml(subj.title)}</strong>
+              <span class="badge ${subj.visible ? 'badge-dark' : 'badge-light'}">${subj.visible ? 'Visible' : 'Hidden'}</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--text-secondary);">${escapeHtml(subj.description || "")}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button class="btn-outline edit-subj-btn" style="padding:5px 9px;font-size:12px;">Edit</button>
+            <button class="btn-danger del-subj-btn">Delete</button>
+          </div>
+        `;
+        item.querySelector(".edit-subj-btn").onclick = () => {
+          document.getElementById("editSubjectId").value = subj.id;
+          document.getElementById("subjectFormTitle").textContent = "Edit Subject";
+          document.getElementById("subjTitle").value = subj.title;
+          document.getElementById("subjLevel").value = subj.level || "";
+          document.getElementById("subjDesc").value = subj.description || "";
+          document.getElementById("subjChapters").value = (subj.chapters || []).join(", ");
+          document.getElementById("subjOrder").value = subj.order || 1;
+          document.getElementById("subjVisible").checked = subj.visible !== false;
+        };
+        item.querySelector(".del-subj-btn").onclick = async () => {
+          if (!confirm(`Delete subject "${subj.title}"?`)) return;
+          await deleteDoc(doc(db, "subjects", subj.id));
+          showToast("Subject deleted.", "trash-2");
+        };
+        box.appendChild(item);
+      });
+    }
+
+    // ==================== 6. ANNOUNCEMENTS & FAQ ====================
+    document.getElementById("announcementForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "announcements"), {
+        title: document.getElementById("annTitle").value.trim(),
+        message: document.getElementById("annMessage").value.trim(),
+        published: document.getElementById("annPublished").checked,
+        priority: Number(document.getElementById("annPriority").value) || 1,
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      showToast("Announcement saved.", "megaphone");
+    });
+
+    function renderAnnouncementsAdminList() {
+      const box = document.getElementById("announcementsAdminList");
+      box.innerHTML = "";
+      adminState.announcements.forEach(ann => {
+        const div = document.createElement("div");
+        div.style.cssText = "padding:10px 12px;border:1px solid var(--border-hairline);border-radius:9px;background:#FFF;display:flex;justify-content:space-between;align-items:center;gap:8px;";
+        div.innerHTML = `
+          <div>
+            <strong style="font-size:13.5px;">${escapeHtml(ann.title)}</strong>
+            <div style="font-size:12px;color:var(--text-secondary);">${escapeHtml(ann.message || "")}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-outline toggle-ann-btn" style="padding:4px 8px;font-size:12px;">${ann.published ? "Unpublish" : "Publish"}</button>
+            <button class="btn-danger del-ann-btn">Delete</button>
+          </div>
+        `;
+        div.querySelector(".toggle-ann-btn").onclick = async () => {
+          await updateDoc(doc(db, "announcements", ann.id), { published: !ann.published });
+        };
+        div.querySelector(".del-ann-btn").onclick = async () => {
+          if (!confirm("Delete this announcement?")) return;
+          await deleteDoc(doc(db, "announcements", ann.id));
+        };
+        box.appendChild(div);
+      });
+    }
+
+    document.getElementById("faqForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "faq"), {
+        question: document.getElementById("faqQuestion").value.trim(),
+        answer: document.getElementById("faqAnswer").value.trim(),
+        order: adminState.faqs.length + 1,
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      showToast("FAQ entry added.", "help-circle");
+    });
+
+    function renderFaqAdminList() {
+      const box = document.getElementById("faqAdminList");
+      box.innerHTML = "";
+      adminState.faqs.forEach(f => {
+        const div = document.createElement("div");
+        div.style.cssText = "padding:10px 12px;border:1px solid var(--border-hairline);border-radius:9px;background:#FFF;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;";
+        div.innerHTML = `
+          <div>
+            <strong style="font-size:13px;">${escapeHtml(f.question)}</strong>
+            <div style="font-size:12px;color:var(--text-secondary);">${escapeHtml(f.answer)}</div>
+          </div>
+          <button class="btn-danger del-faq-btn">Delete</button>
+        `;
+        div.querySelector(".del-faq-btn").onclick = async () => {
+          if (!confirm("Delete this FAQ?")) return;
+          await deleteDoc(doc(db, "faq", f.id));
+        };
+        box.appendChild(div);
+      });
+    }
+
+    // ==================== 7. REGISTERED USERS TABLE ====================
+    function renderUsersTable(users) {
+      const tbody = document.getElementById("usersTableBody");
+      if (users.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);">No registered students found.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = users.map(u => `
+        <tr>
+          <td><strong>${escapeHtml(u.displayName || "Student")}</strong></td>
+          <td>${escapeHtml(u.email || "—")}</td>
+          <td>${escapeHtml(u.primaryPurpose || "Not specified")}</td>
+          <td>${escapeHtml(u.referralSource || "—")}</td>
+          <td>${escapeHtml((u.interests || []).join(", ") || "—")}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("userSearchInput").addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      const filtered = adminState.users.filter(u =>
+        (u.displayName || "").toLowerCase().includes(q) ||
+        (u.email || "").toLowerCase().includes(q) ||
+        (u.primaryPurpose || "").toLowerCase().includes(q)
+      );
+      renderUsersTable(filtered);
+    });
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
