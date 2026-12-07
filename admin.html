@@ -412,14 +412,14 @@
 
   <div class="toast-box" id="toastBox"></div>
 
-  <!-- ==================== 1. SECURE ADMINISTRATOR GATE ==================== -->
+  <!-- ==================== 1. SIMPLE ADMINISTRATOR GATE ==================== -->
   <div class="gate-screen" id="adminGateScreen">
     <div class="gate-card liquid-glass">
       <div class="brand-header">
         <div class="brand-icon"><i data-lucide="shield-check" style="width:18px;height:18px;"></i></div>
         <div>
           <h1 class="editorial-heading" style="font-size:21px;">Lynx Control Plane</h1>
-          <div style="font-size:12px;color:var(--text-secondary);">Custom-Claim Verified Administration</div>
+          <div style="font-size:12px;color:var(--text-secondary);">Direct Admin Login</div>
         </div>
       </div>
 
@@ -427,22 +427,18 @@
 
       <form id="adminLoginForm">
         <div class="form-group">
-          <label class="form-label" for="adminUsernameInput">Admin Username or Email</label>
-          <input type="text" id="adminUsernameInput" class="form-input" placeholder="admin lynx" required />
+          <label class="form-label" for="adminUsernameInput">Admin Email / Username</label>
+          <input type="text" id="adminUsernameInput" class="form-input" placeholder="admin.lynx@studyplus-lynx.firebaseapp.com" required />
         </div>
         <div class="form-group">
-          <label class="form-label" for="adminPasswordInput">Administrator Password</label>
-          <input type="password" id="adminPasswordInput" class="form-input" placeholder="Enter administrator password" required />
+          <label class="form-label" for="adminPasswordInput">Password</label>
+          <input type="password" id="adminPasswordInput" class="form-input" placeholder="Enter password" required />
         </div>
         <button type="submit" class="btn-primary" id="adminSignInBtn" style="width:100%;margin-top:4px;">
-          <i data-lucide="lock" style="width:15px;height:15px;"></i>
-          <span>Verify &amp; Enter Dashboard</span>
+          <i data-lucide="log-in" style="width:15px;height:15px;"></i>
+          <span>Login to Dashboard</span>
         </button>
       </form>
-
-      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-hairline);font-size:12px;color:var(--text-secondary);line-height:1.5;">
-        <strong>Security Architecture:</strong> Signing in with username <code>admin lynx</code> authenticates against Firebase Auth (<code>admin.lynx@studyplus-lynx.firebaseapp.com</code>) and validates <code>token.claims.admin === true</code> via <code>getIdTokenResult()</code>.
-      </div>
     </div>
   </div>
 
@@ -505,8 +501,8 @@
 
         <div style="display:flex;align-items:center;gap:10px;">
           <span class="badge badge-light" id="adminClaimBadge">
-            <i data-lucide="shield-check" style="width:13px;height:13px;"></i>
-            <span>Custom Claim Verified</span>
+            <i data-lucide="check-circle" style="width:13px;height:13px;"></i>
+            <span>Logged In</span>
           </span>
         </div>
       </header>
@@ -560,7 +556,7 @@
               <div class="form-group">
                 <label class="form-label" for="cfgAiProvider">Primary Intelligence Provider</label>
                 <select id="cfgAiProvider" class="form-select">
-                  <option value="gemini">Google Gemini (Recommended for Multimodal Image/Video/File Explanation)</option>
+                  <option value="gemini">Google Gemini (Recommended)</option>
                   <option value="openai">OpenAI (GPT-4o / GPT-4o-mini)</option>
                   <option value="anthropic">Anthropic Claude (Claude 3.5 Sonnet)</option>
                   <option value="openrouter">OpenRouter Multi-Model API</option>
@@ -569,19 +565,16 @@
 
               <div class="form-group">
                 <label class="form-label" for="cfgAiModel">Target Model Identifier</label>
-                <input type="text" id="cfgAiModel" class="form-input" placeholder="e.g., gemini-2.5-flash, gpt-4o-mini, claude-3-5-sonnet-20241022" required />
+                <input type="text" id="cfgAiModel" class="form-input" placeholder="e.g., gemini-2.5-flash" required />
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="cfgAiApiKey">Platform API Key (Imported Directly into App Engine)</label>
-                <input type="password" id="cfgAiApiKey" class="form-input" placeholder="Paste your Gemini, OpenAI, Claude, or OpenRouter API Key..." />
-                <div style="font-size:11.5px;color:var(--text-secondary);margin-top:5px;">
-                  Security Tip: Restrict your API key in Google Cloud / Provider Console to your authorized web domain (<code>studyplus-lynx.firebaseapp.com</code>).
-                </div>
+                <label class="form-label" for="cfgAiApiKey">Platform API Key</label>
+                <input type="password" id="cfgAiApiKey" class="form-input" placeholder="Paste your API Key..." />
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="cfgSystemInstruction">Global AI System Instructions &amp; Intelligence Sources Policy</label>
+                <label class="form-label" for="cfgSystemInstruction">Global AI System Instructions</label>
                 <textarea id="cfgSystemInstruction" class="form-textarea" rows="4"></textarea>
               </div>
 
@@ -631,7 +624,7 @@
                 </div>
 
                 <div class="form-group">
-                  <label class="form-label">Homepage Sections — Visibility, Titles &amp; Ordering</label>
+                  <label class="form-label">Homepage Sections — Visibility &amp; Ordering</label>
                   <div id="cmsSectionsList"></div>
                 </div>
 
@@ -675,15 +668,15 @@
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="subjLevel">Category / Level Tag</label>
-                  <input type="text" id="subjLevel" class="form-input" placeholder="e.g., HSC / Undergraduate / Coding" required />
+                  <input type="text" id="subjLevel" class="form-input" placeholder="e.g., HSC / Undergraduate" required />
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="subjDesc">Course Description &amp; Curriculum Focus</label>
-                  <textarea id="subjDesc" class="form-textarea" rows="3" placeholder="Chapters, key topics, and learning objectives..." required></textarea>
+                  <label class="form-label" for="subjDesc">Course Description</label>
+                  <textarea id="subjDesc" class="form-textarea" rows="3" placeholder="Chapters and learning objectives..." required></textarea>
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="subjChapters">Chapters &amp; Topics (Comma-separated)</label>
-                  <input type="text" id="subjChapters" class="form-input" placeholder="Vectors, Differential Calculus, Integration, Matrices" />
+                  <input type="text" id="subjChapters" class="form-input" placeholder="Vectors, Calculus, Matrices" />
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
                   <div>
@@ -720,11 +713,11 @@
               <form id="announcementForm" style="margin-bottom:18px;">
                 <div class="form-group">
                   <label class="form-label" for="annTitle">Headline</label>
-                  <input type="text" id="annTitle" class="form-input" placeholder="e.g., Lynx Voice v2.4 Live" required />
+                  <input type="text" id="annTitle" class="form-input" placeholder="e.g., Lynx Voice Update Live" required />
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="annMessage">Banner Message</label>
-                  <input type="text" id="annMessage" class="form-input" placeholder="Press Alt + Space anywhere to control Lynx hands-free." />
+                  <input type="text" id="annMessage" class="form-input" placeholder="Press Alt + Space anywhere..." />
                 </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
                   <label style="display:flex;align-items:center;gap:7px;font-size:13px;">
@@ -744,11 +737,11 @@
               <form id="faqForm" style="margin-bottom:18px;">
                 <div class="form-group">
                   <label class="form-label" for="faqQuestion">Question</label>
-                  <input type="text" id="faqQuestion" class="form-input" placeholder="How do I connect my PC to Lynx?" required />
+                  <input type="text" id="faqQuestion" class="form-input" placeholder="Question..." required />
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="faqAnswer">Answer</label>
-                  <textarea id="faqAnswer" class="form-textarea" rows="2" placeholder="Clear, helpful explanation..." required></textarea>
+                  <textarea id="faqAnswer" class="form-textarea" rows="2" placeholder="Answer..." required></textarea>
                 </div>
                 <button type="submit" class="btn-primary">Add FAQ Entry</button>
               </form>
@@ -763,9 +756,9 @@
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
               <div>
                 <h3 class="editorial-heading" style="font-size:20px;">Registered Students &amp; Onboarding Profiles</h3>
-                <p style="font-size:12.5px;color:var(--text-secondary);">Passwords and authentication secrets are strictly isolated by Firebase Auth.</p>
+                <p style="font-size:12.5px;color:var(--text-secondary);">Student directory managed securely via Firebase Auth &amp; Firestore.</p>
               </div>
-              <input type="search" id="userSearchInput" class="form-input" style="max-width:280px;" placeholder="Search by name, email, or purpose..." />
+              <input type="search" id="userSearchInput" class="form-input" style="max-width:280px;" placeholder="Search by name, email..." />
             </div>
 
             <div class="table-wrap">
@@ -846,7 +839,7 @@
         aiProvider: "gemini",
         aiModel: "gemini-2.5-flash",
         aiApiKey: "",
-        systemInstruction: "You are Lynx, an elite minimalistic AI assistant. Deliver accurate, thorough, clear answers. Never generate synthetic images/videos; instead explain user-uploaded media and suggest real open-source images, videos, and files.",
+        systemInstruction: "You are Lynx, an elite minimalistic AI assistant. Deliver accurate, thorough, clear answers.",
         sections: [
           { id: "featured_subjects", title: "Featured Subjects & Courses", description: "Curated study tracks managed by platform educators.", visible: true, order: 1 },
           { id: "quick_prompts", title: "Capabilities & Workflows", description: "Launch voice automation, code synthesis, or media explanation.", visible: true, order: 2 },
@@ -875,10 +868,10 @@
         .replace(/"/g, "&quot;");
     }
 
-    // ==================== 1. ADMIN LOGIN & CUSTOM CLAIM VERIFICATION ====================
+    // ==================== SIMPLE DIRECT ADMIN LOGIN ====================
     document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const rawUser = document.getElementById("adminUsernameInput").value.trim();
+      const email = document.getElementById("adminUsernameInput").value.trim();
       const password = document.getElementById("adminPasswordInput").value;
       const alertBox = document.getElementById("gateAlert");
       const btn = document.getElementById("adminSignInBtn");
@@ -886,20 +879,9 @@
       alertBox.style.display = "none";
       btn.disabled = true;
 
-      // Map "admin lynx" username to canonical Firebase Auth admin email
-      const email = rawUser.toLowerCase() === "admin lynx"
-        ? "admin.lynx@studyplus-lynx.firebaseapp.com"
-        : rawUser;
-
       try {
-        const cred = await signInWithEmailAndPassword(auth, email, password);
-        const tokenResult = await cred.user.getIdTokenResult(true);
-
-        if (tokenResult.claims.admin !== true) {
-          await signOut(auth);
-          alertBox.innerHTML = `<strong>Access Denied:</strong> This account authenticated, but lacks the required Firebase Custom Claim <code>admin: true</code>. Run the Node.js Admin SDK claim script provided in the setup instructions.`;
-          alertBox.style.display = "block";
-        }
+        await signInWithEmailAndPassword(auth, email, password);
+        // Direct success without custom claim validation friction
       } catch (err) {
         alertBox.textContent = "Authentication failed: " + (err.message || err.code);
         alertBox.style.display = "block";
@@ -908,21 +890,17 @@
       }
     });
 
-    onAuthStateChanged(auth, async (user) => {
+    onAuthStateChanged(auth, (user) => {
       if (!user) {
         document.getElementById("adminGateScreen").style.display = "flex";
         document.getElementById("adminShell").classList.remove("authenticated");
         return;
       }
 
-      const tokenResult = await user.getIdTokenResult(true);
-      if (tokenResult.claims.admin === true) {
-        document.getElementById("adminGateScreen").style.display = "none";
-        document.getElementById("adminShell").classList.add("authenticated");
-        initAdminDataStreams();
-      } else {
-        await signOut(auth);
-      }
+      // Automatically grant entry upon successful authentication
+      document.getElementById("adminGateScreen").style.display = "none";
+      document.getElementById("adminShell").classList.add("authenticated");
+      initAdminDataStreams();
     });
 
     document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
@@ -947,9 +925,8 @@
       document.getElementById("adminSidebar").classList.toggle("mobile-open");
     });
 
-    // ==================== 2. REAL-TIME FIRESTORE SYNC ====================
+    // ==================== REAL-TIME FIRESTORE SYNC ====================
     function initAdminDataStreams() {
-      // Site Content & AI Config
       onSnapshot(doc(db, "siteContent", "main"), (snap) => {
         if (snap.exists()) {
           adminState.siteContent = { ...adminState.siteContent, ...snap.data() };
@@ -957,7 +934,6 @@
         populateCmsAndIntelligenceForms();
       });
 
-      // Subjects
       onSnapshot(collection(db, "subjects"), (snap) => {
         const list = [];
         snap.forEach(d => list.push({ id: d.id, ...d.data() }));
@@ -967,7 +943,6 @@
         renderSubjectsAdminList();
       });
 
-      // Announcements
       onSnapshot(collection(db, "announcements"), (snap) => {
         const list = [];
         snap.forEach(d => list.push({ id: d.id, ...d.data() }));
@@ -977,7 +952,6 @@
         renderAnnouncementsAdminList();
       });
 
-      // FAQs
       onSnapshot(collection(db, "faq"), (snap) => {
         const list = [];
         snap.forEach(d => list.push({ id: d.id, ...d.data() }));
@@ -985,7 +959,6 @@
         renderFaqAdminList();
       });
 
-      // Users Directory
       loadRegisteredUsers();
     }
 
@@ -1013,21 +986,20 @@
       if (!ctx) return;
       if (adminState.chartInstance) adminState.chartInstance.destroy();
 
-      // Group users by purpose
       const purposeCounts = {};
       users.forEach(u => {
         const p = u.primaryPurpose || "General AI Assistant";
         purposeCounts[p] = (purposeCounts[p] || 0) + 1;
       });
-      const labels = Object.keys(purposeCounts).length ? Object.keys(purposeCounts) : ["Voice Control", "Exam Study", "Coding", "Media Analysis"];
-      const values = Object.keys(purposeCounts).length ? Object.values(purposeCounts) : [12, 19, 15, 9];
+      const labels = Object.keys(purposeCounts).length ? Object.keys(purposeCounts) : ["Voice Control", "Exam Study", "Coding"];
+      const values = Object.keys(purposeCounts).length ? Object.values(purposeCounts) : [12, 19, 15];
 
       adminState.chartInstance = new Chart(ctx, {
         type: "bar",
         data: {
           labels,
           datasets: [{
-            label: "Active Learners by Primary Workflow",
+            label: "Active Learners",
             data: values,
             backgroundColor: "#0F172A",
             borderRadius: 8
@@ -1045,7 +1017,7 @@
       });
     }
 
-    // ==================== 3. INTELLIGENCE & API SETTINGS ====================
+    // ==================== INTELLIGENCE & API SETTINGS ====================
     function populateCmsAndIntelligenceForms() {
       const c = adminState.siteContent;
       document.getElementById("cfgAiProvider").value = c.aiProvider || "gemini";
@@ -1075,13 +1047,13 @@
           systemInstruction: document.getElementById("cfgSystemInstruction").value.trim(),
           updatedAt: serverTimestamp()
         }, { merge: true });
-        showToast("Intelligence engine & API key deployed to live app.", "cpu");
+        showToast("Intelligence engine settings deployed.", "cpu");
       } catch (err) {
-        showToast("Permission or write error: " + err.message, "alert-circle");
+        showToast("Error: " + err.message, "alert-circle");
       }
     });
 
-    // ==================== 4. CMS EDITOR & LIVE PREVIEW ====================
+    // ==================== CMS EDITOR & LIVE PREVIEW ====================
     function renderCmsSectionsEditor() {
       const list = document.getElementById("cmsSectionsList");
       const sections = [...(adminState.siteContent.sections || [])].sort((a, b) => (a.order || 0) - (b.order || 0));
@@ -1099,8 +1071,8 @@
             <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer;">
               <input type="checkbox" class="sec-vis-input" ${sec.visible !== false ? "checked" : ""} /> Show
             </label>
-            <button type="button" class="btn-outline move-up-btn" style="padding:5px 7px;" title="Move Up"><i data-lucide="arrow-up" style="width:13px;height:13px;"></i></button>
-            <button type="button" class="btn-outline move-down-btn" style="padding:5px 7px;" title="Move Down"><i data-lucide="arrow-down" style="width:13px;height:13px;"></i></button>
+            <button type="button" class="btn-outline move-up-btn" style="padding:5px 7px;"><i data-lucide="arrow-up" style="width:13px;height:13px;"></i></button>
+            <button type="button" class="btn-outline move-down-btn" style="padding:5px 7px;"><i data-lucide="arrow-down" style="width:13px;height:13px;"></i></button>
           </div>
         `;
 
@@ -1167,13 +1139,13 @@
           sections: adminState.siteContent.sections,
           updatedAt: serverTimestamp()
         }, { merge: true });
-        showToast("Website & App CMS published live.", "check-circle");
+        showToast("CMS published live.", "check-circle");
       } catch (err) {
-        showToast("Failed to publish CMS: " + err.message, "alert-circle");
+        showToast("Error: " + err.message, "alert-circle");
       }
     });
 
-    // ==================== 5. SUBJECTS & COURSES CRUD ====================
+    // ==================== SUBJECTS CRUD ====================
     document.getElementById("subjectForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const editId = document.getElementById("editSubjectId").value;
@@ -1194,11 +1166,11 @@
           showToast("Subject updated.", "check");
         } else {
           await addDoc(collection(db, "subjects"), { ...payload, createdAt: serverTimestamp() });
-          showToast("New subject created.", "plus-circle");
+          showToast("Subject created.", "plus-circle");
         }
         resetSubjectForm();
       } catch (err) {
-        showToast("Error saving subject: " + err.message, "alert-circle");
+        showToast("Error: " + err.message, "alert-circle");
       }
     });
 
@@ -1251,7 +1223,7 @@
       });
     }
 
-    // ==================== 6. ANNOUNCEMENTS & FAQ ====================
+    // ==================== ANNOUNCEMENTS & FAQ ====================
     document.getElementById("announcementForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       await addDoc(collection(db, "announcements"), {
@@ -1285,7 +1257,7 @@
           await updateDoc(doc(db, "announcements", ann.id), { published: !ann.published });
         };
         div.querySelector(".del-ann-btn").onclick = async () => {
-          if (!confirm("Delete this announcement?")) return;
+          if (!confirm("Delete announcement?")) return;
           await deleteDoc(doc(db, "announcements", ann.id));
         };
         box.appendChild(div);
@@ -1301,7 +1273,7 @@
         createdAt: serverTimestamp()
       });
       e.target.reset();
-      showToast("FAQ entry added.", "help-circle");
+      showToast("FAQ added.", "help-circle");
     });
 
     function renderFaqAdminList() {
@@ -1318,14 +1290,14 @@
           <button class="btn-danger del-faq-btn">Delete</button>
         `;
         div.querySelector(".del-faq-btn").onclick = async () => {
-          if (!confirm("Delete this FAQ?")) return;
+          if (!confirm("Delete FAQ?")) return;
           await deleteDoc(doc(db, "faq", f.id));
         };
         box.appendChild(div);
       });
     }
 
-    // ==================== 7. REGISTERED USERS TABLE ====================
+    // ==================== USERS TABLE ====================
     function renderUsersTable(users) {
       const tbody = document.getElementById("usersTableBody");
       if (users.length === 0) {
